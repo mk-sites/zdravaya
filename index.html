@@ -481,7 +481,7 @@ footer{padding:50px 0 120px;border-top:1px solid var(--line);color:var(--mute);f
     <div>
       <div class="eyebrow">Что внутри</div>
       <h2 class="reveal">Всё для отдыха <em>большой компанией</em></h2>
-      <p class="lead reveal">Отдельный банный комплекс с парной, бассейном, огромной комнатой отдыха и двором с чаном и мангалом. Приезжайте налегке: остальное у нас.</p>
+      <p class="lead reveal">Частный жилой дом, а при нём бани: парная, бассейн, огромная комната отдыха и двор с чаном и мангалом. Приезжайте налегке: остальное у нас.</p>
       <div class="ficons">
         <div class="fi reveal"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3c2 4 6 5 6 11a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 4 3 4 0-4-2-5 0-9z"/></svg></span><div><b>Парная на дровах</b><small>и помывочная с двумя душевыми</small></div></div>
         <div class="fi reveal"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 16c2 0 2-2 4-2s2 2 4 2 2-2 4-2 2 2 4 2 2-2 4-2M2 20c2 0 2-2 4-2s2 2 4 2 2-2 4-2 2 2 4 2 2-2 4-2M7 13V5a2 2 0 0 1 4 0M13 13V5a2 2 0 0 1 4 0"/></svg></span><div><b>Тёплый бассейн и купель</b><small>для контраста после парной</small></div></div>
@@ -750,7 +750,7 @@ footer{padding:50px 0 120px;border-top:1px solid var(--line);color:var(--mute);f
     <pre id="mtext"></pre>
     <div class="bt">
       <a class="btn btn-fire" href="https://vk.me/banya_massaj_nn" target="_blank" rel="noopener">Отправить во ВКонтакте</a>
-      <a class="btn btn-ghost" href="https://t.me/+79800254011" target="_blank" rel="noopener">Отправить в Telegram</a>
+      <a class="btn btn-ghost" href="https://max.ru/join/5yJJlQLZooWkbUMb2oufx5LzqJS1kcFGycEl9emN" target="_blank" rel="noopener">Отправить в MAX</a>
       <a class="btn btn-ghost" href="tel:+79800254011">Позвонить</a>
     </div>
   </div>
@@ -927,10 +927,10 @@ lb.querySelector('.x').onclick=closeLb;lb.querySelector('.pv').onclick=()=>show(
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeLb();$('modal').classList.remove('on')}if(!lb.classList.contains('on'))return;if(e.key==='ArrowLeft')show(li-1);if(e.key==='ArrowRight')show(li+1)});
 let tx=0;lb.addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});lb.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)show(li+(d<0?1:-1))});
 
-/* бронь с сайта: отправка в базу, уведомление администратору в Telegram */
+/* бронь с сайта: отправка в базу, уведомление администратору */
 const bk=$('bk');
 const bmode=()=>document.querySelector('input[name=bmode]:checked').value;
-const BN={auto:'Время закрепится за вами сразу, администратор получит уведомление.',admin:'Администратор подтвердит бронь в Telegram. Пока он не ответил, время придержано за вами на час и другим недоступно.'};
+const BN={auto:'Время закрепится за вами сразу, администратор получит уведомление.',admin:'Администратор подтвердит бронь и свяжется с вами. Пока он не ответил, время придержано за вами на час и другим недоступно.'};
 try{const m=localStorage.getItem('zdr_bmode');if(m==='auto'||m==='admin')document.querySelector('input[name=bmode][value="'+m+'"]').checked=true}catch(_){}
 document.querySelectorAll('input[name=bmode]').forEach(r=>r.addEventListener('change',()=>{$('bknote').textContent=BN[bmode()];try{localStorage.setItem('zdr_bmode',bmode())}catch(_){}}));
 function openBk(){const c=window.__cbook;if(!c||!c.date)return;$('bksum').textContent=c.label;$('bknote').textContent=BN[bmode()];$('bkerr').textContent='';$('bkform').hidden=false;$('bkdone').hidden=true;$('bkgo').disabled=false;$('bkgo').textContent='Забронировать';bk.classList.add('on');setTimeout(()=>$('bkname').focus({preventScroll:true}),60)}
