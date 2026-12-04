@@ -1,0 +1,969 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Здравая — баня на дровах с бассейном и чаном в Нижнем Новгороде (демо)</title>
+<meta name="description" content="Русская баня на дровах с бассейном и горячим чаном в Приокском районе Нижнего Новгорода. Пар-мастера, SPA, до 20 гостей, круглосуточно. Расчёт стоимости онлайн.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%230c0f0d%27/%3E%3Cpath d=%27M16 5c3 5 7 7 7 13a7 7 0 0 1-14 0c0-4 2-6 4-8 0 3 1 5 3 5 0-4-2-6 0-10z%27 fill=%27%23ff8a3d%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Forum&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b0e0c; --bg2:#111612; --bg3:#171d18; --card:rgba(255,255,255,.04);
+  --ink:#f4eee4; --ink2:#cfc7b9; --mute:#8f8b82; --line:rgba(255,255,255,.09);
+  --fire:#ff8a3d; --fire2:#ffc46b; --ember:#e2552a; --moss:#7fa37a;
+  --r:22px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:hidden}
+@supports (overflow:clip){html,body{overflow-x:clip}}
+body{background:var(--bg);color:var(--ink);font:16px/1.65 Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+.wrap{max-width:1220px;margin:0 auto;padding:0 28px}
+.f{font-family:Forum,Georgia,serif;font-weight:400;letter-spacing:.01em}
+h1,h2,h3{font-family:Forum,Georgia,serif;font-weight:400;line-height:1.05}
+h2{font-size:clamp(38px,5.2vw,68px);margin-bottom:18px}
+h2 em,h1 em{font-style:normal;background:linear-gradient(100deg,var(--fire2),var(--fire) 55%,var(--ember));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--ink2);font-size:18px;max-width:620px}
+.eyebrow{display:inline-flex;align-items:center;gap:12px;font-size:12.5px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--fire2);margin-bottom:18px}
+.eyebrow:before{content:"";width:28px;height:1px;background:currentColor}
+section{padding:120px 0;position:relative}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:58px;padding:0 30px;border-radius:999px;border:0;cursor:pointer;font-weight:700;font-size:16px;letter-spacing:.01em;transition:.25s;white-space:nowrap}
+.btn-fire{background:linear-gradient(120deg,var(--fire2),var(--fire) 50%,var(--ember));color:#1a0c04;box-shadow:0 14px 40px -14px rgba(255,138,61,.9),inset 0 1px 0 rgba(255,255,255,.4)}
+.btn-fire:hover{transform:translateY(-2px);box-shadow:0 20px 50px -14px rgba(255,138,61,1)}
+.btn-ghost{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(8px)}
+.btn-ghost:hover{background:rgba(255,255,255,.12)}
+.demo{position:relative;z-index:60;background:#060807;color:#a7a399;font-size:12.5px;text-align:center;padding:8px 16px;border-bottom:1px solid var(--line)}
+.demo b{color:var(--fire2);font-weight:600}
+
+/* header */
+header{position:fixed;left:0;right:0;top:34px;z-index:50;transition:.35s}
+header.sc{top:0;background:rgba(11,14,12,.78);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;gap:30px;height:80px}
+.logo{display:flex;align-items:center;gap:12px}
+.logo svg{flex-shrink:0;filter:drop-shadow(0 0 14px rgba(255,138,61,.55))}
+.logo .nm{display:block;font-family:Forum;font-size:30px;line-height:.9;letter-spacing:.04em}
+.logo .sb{display:block;font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--mute);margin-top:4px;white-space:nowrap}
+nav.mn{display:flex;gap:26px;font-size:14.5px;font-weight:600;color:var(--ink2);margin-left:18px}
+nav.mn a{position:relative}
+nav.mn a:after{content:"";position:absolute;left:0;right:100%;bottom:-6px;height:1px;background:var(--fire);transition:.3s}
+nav.mn a:hover{color:var(--ink)}
+nav.mn a:hover:after{right:0}
+.hd .tel{margin-left:auto;text-align:right;line-height:1.2}
+.hd .tel a{font-weight:700;font-size:17px}
+.hd .tel small{display:block;color:var(--moss);font-size:12px;font-weight:600}
+.hd .tel small:before{content:"● ";font-size:9px;vertical-align:2px}
+.hd>.btn{height:48px;padding:0 22px;font-size:15px}
+.burger{display:none;margin-left:auto;width:48px;height:48px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.05);cursor:pointer}
+.mnav{display:none}
+
+/* hero */
+.hero{min-height:100svh;padding:180px 0 90px;display:flex;align-items:flex-end;overflow:hidden;isolation:isolate}
+.hero .bg{position:absolute;inset:-4%;z-index:-3;background-size:cover;background-position:center;animation:kb 26s ease-in-out infinite alternate;filter:saturate(1.05) contrast(1.05)}
+@keyframes kb{from{transform:scale(1.02) translate(0,0)}to{transform:scale(1.12) translate(-1.5%,-1%)}}
+.hero:before{content:"";position:absolute;inset:0;z-index:-2;background:
+  radial-gradient(60% 50% at 75% 85%,rgba(255,138,61,.28),transparent 70%),
+  linear-gradient(90deg,rgba(8,10,9,.78) 0%,rgba(8,10,9,.35) 55%,rgba(8,10,9,.1) 100%),
+  linear-gradient(180deg,rgba(11,14,12,.6) 0%,rgba(11,14,12,.2) 35%,rgba(11,14,12,.8) 78%,var(--bg) 100%)}
+.steam{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.steam i{position:absolute;bottom:-30%;width:42vmax;height:42vmax;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.16),rgba(255,255,255,0) 65%);filter:blur(30px);animation:rise linear infinite;opacity:0}
+@keyframes rise{0%{transform:translate(0,0) scale(.6);opacity:0}15%{opacity:.9}100%{transform:translate(var(--dx,6vw),-140vh) scale(1.4);opacity:0}}
+.sparks{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.sparks b{position:absolute;bottom:-10px;width:3px;height:3px;border-radius:50%;background:var(--fire2);box-shadow:0 0 10px 2px rgba(255,160,70,.9);animation:spark linear infinite;opacity:0}
+@keyframes spark{0%{transform:translate(0,0);opacity:0}10%{opacity:1}100%{transform:translate(var(--dx,20px),-75vh);opacity:0}}
+.hgrid{display:grid;grid-template-columns:1.4fr .6fr;gap:60px;align-items:end;width:100%}
+.hero h1{font-size:clamp(46px,6.2vw,94px);margin-bottom:26px;text-shadow:0 10px 60px rgba(0,0,0,.45)}
+.hero .lead{font-size:19px;color:#e6dfd3;margin-bottom:36px;max-width:600px}
+.hbtns{display:flex;gap:14px;flex-wrap:wrap}
+.hstats{display:grid;gap:12px}
+.hs{background:rgba(12,15,13,.55);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:18px 22px;display:flex;align-items:center;gap:16px}
+.hs b{font-family:Forum;font-size:44px;line-height:1;color:var(--fire2);min-width:86px}
+.hs span{font-size:14px;color:var(--ink2);line-height:1.35}
+.scroll-cue{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);width:26px;height:42px;border:1.5px solid rgba(255,255,255,.35);border-radius:14px}
+.scroll-cue:after{content:"";position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:var(--fire2);animation:cue 1.8s infinite}
+@keyframes cue{0%{opacity:0;transform:translateY(0)}40%{opacity:1}100%{opacity:0;transform:translateY(14px)}}
+
+/* marquee */
+.marq{border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;background:var(--bg2)}
+.marq div{display:flex;gap:48px;white-space:nowrap;padding:22px 0;animation:mq 40s linear infinite;width:max-content;font-family:Forum;font-size:26px;color:var(--ink2)}
+.marq span:after{content:"✦";color:var(--fire);margin-left:48px;font-size:16px;vertical-align:4px}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* elements */
+.el{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:54px}
+.elc{position:relative;border-radius:26px;overflow:hidden;min-height:520px;display:flex;align-items:flex-end;isolation:isolate;border:1px solid var(--line)}
+.elc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.elc:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,transparent 30%,rgba(8,10,9,.92))}
+.elc:hover img{transform:scale(1.07)}
+.elc .in{padding:30px}
+.elc .n{font-family:Forum;font-size:15px;letter-spacing:.3em;color:var(--fire2);margin-bottom:6px}
+.elc h3{font-size:44px;margin-bottom:10px}
+.elc p{color:var(--ink2);font-size:15.5px}
+
+/* features */
+.feat{background:linear-gradient(180deg,var(--bg),var(--bg2))}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+.fphotos{position:relative;height:640px}
+.fphotos img{position:absolute;border-radius:24px;object-fit:cover;box-shadow:0 40px 80px -30px rgba(0,0,0,.8);border:1px solid var(--line)}
+.fphotos img:nth-child(1){left:0;top:0;width:68%;height:72%}
+.fphotos img:nth-child(2){right:0;top:18%;width:46%;height:46%}
+.fphotos img:nth-child(3){left:14%;bottom:0;width:52%;height:40%}
+.ficons{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:34px}
+.fi{display:flex;gap:14px;align-items:flex-start;padding:16px;border-radius:16px;background:var(--card);border:1px solid var(--line);transition:.25s}
+.fi:hover{border-color:rgba(255,138,61,.4);background:rgba(255,138,61,.05)}
+.fi .ic{flex-shrink:0;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:rgba(255,138,61,.12);color:var(--fire2)}
+.fi b{display:block;font-size:15px;line-height:1.3}
+.fi small{color:var(--mute);font-size:13px;line-height:1.35;display:block;margin-top:2px}
+
+/* calc */
+.calc-s{background:var(--bg2);overflow:clip}
+.calc-s:before{content:"";position:absolute;right:0;top:10%;width:min(60vw,760px);height:min(60vw,760px);border-radius:50%;background:radial-gradient(circle,rgba(255,138,61,.12),transparent 60%);pointer-events:none}
+.calc{display:grid;grid-template-columns:1.2fr .8fr;gap:0;margin-top:50px;border-radius:30px;overflow:clip;border:1px solid var(--line);background:rgba(255,255,255,.025);position:relative}
+.cin{padding:38px}
+.calc>*{min-width:0}
+.hgrid>*,.fgrid>*,.mgrid>*,.bgrid>*,.mph>*{min-width:0}
+.mbar .btn{min-width:0}
+.cblock{margin-bottom:30px}
+.ct{display:flex;justify-content:space-between;align-items:baseline;font-weight:700;font-size:15px;margin-bottom:12px;letter-spacing:.01em}
+.ct small{color:var(--mute);font-weight:500;font-size:13px}
+.ct output{font-family:Forum;font-size:26px;color:var(--fire2);font-weight:400}
+.zones{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.zone{position:relative;cursor:pointer}
+.zone input{position:absolute;opacity:0;pointer-events:none}
+.zone .zc{display:block;border-radius:18px;overflow:hidden;border:1.5px solid var(--line);transition:.2s;background:var(--bg3)}
+.zone img{height:120px;width:100%;object-fit:cover;opacity:.75;transition:.3s}
+.zone .zt{padding:12px 16px 14px}
+.zone .zt b{display:block;font-size:15.5px}
+.zone .zt span{color:var(--fire2);font-weight:700;font-size:14px}
+.zone .zt small{display:block;color:var(--mute);font-size:12.5px}
+.zone input:checked+.zc{border-color:var(--fire);box-shadow:0 0 0 4px rgba(255,138,61,.15)}
+.zone input:checked+.zc img{opacity:1}
+input[type=range]{width:100%;accent-color:var(--fire);height:30px;touch-action:pan-y}
+input[type=date]{display:block;background:var(--bg3);border:1.5px solid var(--line);border-radius:14px;height:52px;padding:0 14px;width:100%;min-width:0;max-width:100%;color-scheme:dark;-webkit-appearance:none;appearance:none;text-align:left;line-height:52px}
+input[type=date]::-webkit-date-and-time-value{text-align:left}
+.fl input[type=date],.fl input[type=time]{display:block;min-width:0;max-width:100%;-webkit-appearance:none;appearance:none;text-align:left;line-height:52px}
+.fl input::-webkit-date-and-time-value{text-align:left}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{position:relative}
+.pill input{position:absolute;opacity:0;pointer-events:none}
+.pill span{display:inline-flex;flex-direction:column;border:1.5px solid var(--line);border-radius:14px;padding:10px 14px;cursor:pointer;font-weight:600;font-size:14.5px;transition:.15s;line-height:1.3;background:var(--bg3)}
+.pill span small{font-weight:500;color:var(--mute);font-size:12.5px}
+.pill input:checked+span{border-color:var(--fire);background:rgba(255,138,61,.12)}
+.pill input:checked+span small{color:var(--fire2)}
+.gr{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.cnt{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--bg3);border:1.5px solid var(--line);border-radius:14px;padding:10px 12px}
+.cnt .l{font-size:14px;font-weight:600;line-height:1.25}
+.cnt .l small{display:block;color:var(--mute);font-weight:500;font-size:12px}
+.st{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.st button{width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.05);cursor:pointer;font-size:17px;line-height:1}
+.st button:hover{border-color:var(--fire)}
+.st b{min-width:20px;text-align:center;font-family:Forum;font-size:20px}
+.extras{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ex{display:flex;align-items:center;gap:12px;background:var(--bg3);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;cursor:pointer;transition:.15s}
+.ex input{width:18px;height:18px;accent-color:var(--fire);flex-shrink:0}
+.ex .l{flex:1;font-size:14px;font-weight:600;line-height:1.25}
+.ex .l small{display:block;color:var(--mute);font-weight:500;font-size:12px}
+.ex .p{color:var(--fire2);font-weight:700;font-size:14px;white-space:nowrap}
+.ex:has(input:checked){border-color:rgba(255,138,61,.6);background:rgba(255,138,61,.07)}
+.cout{background:linear-gradient(170deg,#1b130d,#0e0b09 60%);padding:38px;border-left:1px solid var(--line);position:relative}
+.cstick{position:sticky;top:104px;display:flex;flex-direction:column}
+.cout .lbl{color:var(--mute);font-size:13px;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
+.cout .sum{font-family:Forum;font-size:clamp(54px,6vw,76px);line-height:1;margin:12px 0 4px;background:linear-gradient(100deg,var(--fire2),var(--fire));-webkit-background-clip:text;background-clip:text;color:transparent}
+.cout .sub{color:var(--mute);font-size:14px;margin-bottom:22px}
+.lines{list-style:none;border-top:1px solid var(--line);margin-bottom:18px;max-height:320px;overflow:auto}
+.lines li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14.5px;color:var(--ink2)}
+.lines li b{white-space:nowrap;color:var(--ink);font-weight:700}
+.badge-ny{display:none;background:rgba(255,196,107,.1);border:1px solid rgba(255,196,107,.35);color:var(--fire2);border-radius:12px;padding:10px 12px;font-size:13.5px;margin-bottom:14px}
+.badge-ny.on{display:block}
+.cout .btn{width:100%;margin-top:4px}
+.cout .btn:disabled{background:#3a3330;color:#a39a92;box-shadow:none;cursor:not-allowed;transform:none}
+.dt2{display:grid;grid-template-columns:1.3fr 1fr;gap:12px}
+.dt2>*{min-width:0}
+@media(max-width:560px){.dt2{grid-template-columns:minmax(0,1fr)}}
+.sel{display:block;width:100%;min-width:0;height:52px;background:var(--bg3);border:1.5px solid var(--line);border-radius:14px;padding:0 14px;color-scheme:dark;-webkit-appearance:none;appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--fire2) 50%),linear-gradient(135deg,var(--fire2) 50%,transparent 50%);background-position:calc(100% - 20px) 50%,calc(100% - 14px) 50%;background-size:6px 6px;background-repeat:no-repeat}
+.avail{margin-top:14px;background:var(--bg3);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px}
+.avh{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:12.5px;color:var(--ink2);margin-bottom:8px;font-weight:600}
+.lg{color:var(--mute);font-weight:500}
+.lg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin:0 5px 0 12px;vertical-align:-1px}
+.lg i.b{background:repeating-linear-gradient(45deg,#7a6d66,#7a6d66 2px,#2b2523 2px,#2b2523 5px)}
+.lg i.f{background:rgba(127,163,122,.45)}
+.lg i.m{background:var(--fire)}
+.track{position:relative;height:30px;border-radius:9px;background:rgba(127,163,122,.30);overflow:hidden;box-shadow:inset 0 0 0 1px rgba(127,163,122,.35)}
+.track .busy{position:absolute;top:0;bottom:0;background:repeating-linear-gradient(45deg,#7a6d66,#7a6d66 3px,#2b2523 3px,#2b2523 7px);box-shadow:inset 1px 0 0 #1a1614,inset -1px 0 0 #1a1614}
+.track .mine{position:absolute;top:5px;bottom:5px;border-radius:6px;outline:2px solid rgba(20,16,14,.85);background:linear-gradient(90deg,var(--fire2),var(--fire));box-shadow:0 0 14px rgba(255,138,61,.6);transition:left .25s,width .25s}
+.track .mine.bad{background:repeating-linear-gradient(45deg,#e2552a,#e2552a 4px,#a8371a 4px,#a8371a 8px);box-shadow:0 0 14px rgba(226,85,42,.7)}
+.ticks{display:flex;justify-content:space-between;font-size:11px;color:var(--mute);margin-top:4px}
+.amsg{font-size:13px;margin-top:8px;color:var(--moss);line-height:1.4}
+.amsg.bad{color:#ff8a6a;font-weight:600}
+.amsg small{color:var(--mute);font-size:12px}
+.altb{display:inline-block;margin:6px 0 0;padding:7px 12px;border-radius:999px;border:1.5px solid var(--fire);background:rgba(255,138,61,.12);color:var(--ink);font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.cout .note{margin-top:14px;font-size:12.5px;color:var(--mute);line-height:1.5}
+
+/* prices */
+.ptabs{display:flex;gap:8px;flex-wrap:wrap;margin:44px 0 26px}
+.ptabs button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:11px 20px;font-weight:700;font-size:14.5px;cursor:pointer;transition:.2s}
+.ptabs button.on{background:var(--ink);color:#111;border-color:var(--ink)}
+.pp{display:none}
+.pp.on{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;animation:fade .5s}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.pc{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px;display:flex;flex-direction:column;transition:.25s}
+.pc:hover{border-color:rgba(255,138,61,.4);transform:translateY(-3px)}
+.pc h3{font-size:30px;margin-bottom:6px}
+.pc .pr{font-family:Forum;font-size:40px;color:var(--fire2);line-height:1.1;margin:6px 0 10px}
+.pc .pr small{font-family:Manrope;font-size:14px;color:var(--mute)}
+.pc p,.pc li{color:var(--ink2);font-size:14.5px}
+.pc ul{list-style:none;margin-top:6px}
+.pc li{padding:4px 0 4px 18px;position:relative}
+.pc li:before{content:"";position:absolute;left:0;top:13px;width:8px;height:1px;background:var(--fire)}
+.pc.hot{background:linear-gradient(160deg,rgba(255,138,61,.14),rgba(255,138,61,.02));border-color:rgba(255,138,61,.35)}
+.plist{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:8px 26px}
+.plist div{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px dashed var(--line);font-size:15.5px}
+.plist div:last-child{border:0}
+.plist b{color:var(--fire2);white-space:nowrap}
+.plist small{color:var(--mute);display:block;font-size:13px}
+
+/* gallery */
+.gal{background:var(--bg2)}
+.gfl{display:flex;gap:8px;flex-wrap:wrap;margin:36px 0 22px}
+.gfl button{border:1px solid var(--line);background:transparent;border-radius:999px;padding:9px 18px;font-weight:600;font-size:14px;cursor:pointer}
+.gfl button.on{background:var(--fire);color:#160a03;border-color:var(--fire)}
+.grid{columns:4 250px;column-gap:14px}
+.grid a{display:block;break-inside:avoid;margin-bottom:14px;border-radius:16px;overflow:hidden;position:relative}
+.grid img{width:100%;transition:transform .8s cubic-bezier(.2,.7,.2,1),filter .4s;filter:brightness(.9)}
+.grid a:hover img{transform:scale(1.05);filter:brightness(1.05)}
+
+/* masters & events */
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.mph{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mph img{width:100%;height:280px;object-fit:cover;border-radius:20px}
+.mph img:first-child{grid-row:1/3;height:572px}
+.svc{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin-top:28px}
+.svc div{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:16px 20px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.svc b{font-weight:700}
+.svc small{display:block;color:var(--mute);font-size:13px}
+.svc div>span:first-child{flex:1;min-width:0}
+.svc div>span:last-child{font-family:Forum;font-size:26px;color:var(--fire2);white-space:nowrap}
+.ev{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:44px}
+.evc{padding:28px;border-radius:22px;background:var(--card);border:1px solid var(--line);position:relative;overflow:hidden}
+.evc:before{content:"";position:absolute;right:-40px;top:-40px;width:140px;height:140px;border-radius:50%;background:radial-gradient(circle,rgba(255,138,61,.22),transparent 70%)}
+.evc .e{font-family:Forum;font-size:22px;letter-spacing:.2em;color:var(--fire2);margin-bottom:14px}
+.evc h3{font-size:30px;margin-bottom:8px}
+.evc p{color:var(--ink2);font-size:14.5px}
+
+/* reviews */
+.rhead{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap}
+.score{display:flex;align-items:center;gap:20px;padding:20px 26px;border-radius:22px;background:var(--card);border:1px solid var(--line)}
+.score b{font-family:Forum;font-size:68px;line-height:.9;color:var(--fire2)}
+.stars{color:var(--fire2);letter-spacing:3px}
+.score small{display:block;color:var(--mute);font-size:13.5px}
+.rv-track{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(340px,1fr);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:44px 0 10px;scrollbar-width:thin}
+.rv{scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:28px;display:flex;flex-direction:column}
+.rv .q{font-family:Forum;font-size:64px;line-height:.5;color:var(--fire);height:28px}
+.rv p{color:var(--ink2);font-size:15.5px;flex:1;margin:8px 0 18px}
+.rv .who{display:flex;justify-content:space-between;align-items:center;font-size:14px}
+.rv .who b{font-weight:700}
+.rv .who small{color:var(--mute)}
+
+/* book */
+.book{background:var(--bg2)}
+.bgrid{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:start}
+.form{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:34px}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fl{display:block;margin-bottom:14px}
+.fl span{display:block;font-size:13px;font-weight:700;margin-bottom:6px;color:var(--ink2)}
+.fl input,.fl select,.fl textarea{width:100%;height:54px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg3);padding:0 16px;outline:none;transition:.2s;color-scheme:dark}
+.fl textarea{height:110px;padding:14px 16px;resize:vertical}
+.fl input:focus,.fl select:focus,.fl textarea:focus{border-color:var(--fire)}
+.form .btn{width:100%}
+.form .pv{font-size:12px;color:var(--mute);text-align:center;margin-top:12px}
+.contacts{display:grid;gap:12px;margin-top:30px}
+.ci{display:flex;gap:16px;align-items:center;padding:18px 20px;border-radius:18px;background:var(--card);border:1px solid var(--line)}
+.ci .ic{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:rgba(255,138,61,.12);color:var(--fire2);flex-shrink:0}
+.ci small{display:block;color:var(--mute);font-size:12.5px}
+.ci b{font-size:16.5px}
+.map{margin-top:16px;border-radius:22px;overflow:hidden;border:1px solid var(--line);height:300px;filter:grayscale(.35) contrast(1.05)}
+.map iframe{width:100%;height:100%;border:0;display:block}
+.routes{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.routes .btn{height:46px;font-size:14px;padding:0 18px}
+
+/* faq */
+.faq{max-width:880px;margin:44px auto 0}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;font-family:Forum;font-size:26px;padding:24px 40px 24px 0;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"+";position:absolute;right:4px;top:18px;font-family:Manrope;font-size:28px;color:var(--fire);transition:.25s}
+.faq details[open] summary:after{transform:rotate(45deg)}
+.faq p{color:var(--ink2);padding:0 0 24px;max-width:760px}
+
+footer{padding:50px 0 120px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+.ft{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+
+/* modal, lightbox */
+.modal{position:fixed;inset:0;z-index:200;background:rgba(5,6,5,.8);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:20px}
+.modal.on{display:flex}
+.mbox{background:#141914;border:1px solid var(--line);border-radius:26px;max-width:520px;width:100%;padding:34px;position:relative;animation:fade .35s}
+.mbox h3{font-size:38px;margin-bottom:8px}
+.mbox p{color:var(--ink2);font-size:15px;margin-bottom:16px}
+.mbox pre{white-space:pre-wrap;background:var(--bg3);border:1px solid var(--line);border-radius:14px;padding:14px;font:13.5px/1.5 Manrope;color:var(--ink2);max-height:200px;overflow:auto;margin-bottom:18px}
+.mbox .bt{display:grid;gap:10px}
+.mbox .bt .btn{width:100%;height:52px}
+.mbox{max-height:calc(100vh - 40px);overflow:auto}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--bg3);border:1.5px solid var(--line);border-radius:14px;padding:5px;margin:4px 0 8px}
+.seg label{position:relative;cursor:pointer;min-width:0}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg span{display:flex;align-items:center;justify-content:center;text-align:center;min-height:44px;padding:6px 8px;border-radius:10px;font-size:13.5px;font-weight:700;color:var(--ink2);transition:.2s;line-height:1.25}
+.seg input:checked+span{background:linear-gradient(90deg,var(--fire2),var(--fire));color:#1a0f08}
+.seg input:focus-visible+span{outline:2px solid var(--fire);outline-offset:2px}
+.mbox p.bksum{font-weight:700;color:var(--ink);font-size:16px}
+.mbox p.bknote{font-size:13.5px;color:var(--mute);min-height:2.7em;margin-bottom:12px}
+.bkerr{color:#ff8a6a;font-size:13.5px;font-weight:600;min-height:1.3em;margin:-2px 0 10px}
+.bkerr .altb{margin-top:8px}
+#bk .btn{width:100%;height:54px}
+.bkpv{font-size:12px;color:var(--mute);margin-top:12px;text-align:center;line-height:1.4}
+.track .busy.past{background:repeating-linear-gradient(45deg,#3d3835,#3d3835 3px,#231f1d 3px,#231f1d 7px);opacity:.75}
+.mclose{position:absolute;right:16px;top:14px;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:transparent;cursor:pointer;font-size:22px}
+#lb{position:fixed;inset:0;z-index:210;background:rgba(5,6,5,.95);display:none;align-items:center;justify-content:center;padding:60px 70px}
+#lb.on{display:flex}
+#lb img{max-width:100%;max-height:100%;border-radius:12px}
+#lb button{position:absolute;background:rgba(255,255,255,.08);border:0;color:#fff;width:54px;height:54px;border-radius:50%;cursor:pointer;font-size:26px}
+#lb .x{top:16px;right:16px}#lb .pv{left:14px;top:50%;transform:translateY(-50%)}#lb .nx{right:14px;top:50%;transform:translateY(-50%)}
+
+.mbar{display:none}
+.reveal{opacity:0;transform:translateY(36px);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+@media (max-width:1100px){
+  nav.mn{display:none}
+  .burger{display:grid;place-items:center}
+  .hd .tel{margin-left:auto}
+  .hd>.btn{display:none}
+  .mnav{position:fixed;inset:80px 12px auto 12px;z-index:49;background:rgba(17,22,18,.97);backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:20px;padding:8px 20px}
+  .mnav.on{display:block}
+  .mnav a{display:block;padding:14px 0;border-bottom:1px solid var(--line);font-weight:700}
+  .mnav a:last-child{border:0}
+  .el{grid-template-columns:1fr 1fr}
+  .elc{min-height:420px}
+  .pp.on{grid-template-columns:1fr 1fr}
+  .ev{grid-template-columns:1fr 1fr}
+}
+@media (max-width:900px){
+  .calc-s,.calc{overflow:hidden}
+  .cstick{position:static}
+  section{padding:84px 0}
+  .hgrid,.fgrid,.calc,.mgrid,.bgrid{grid-template-columns:1fr}
+  .hgrid{gap:34px}
+  .hstats{grid-template-columns:repeat(3,1fr)}
+  .hs{flex-direction:column;align-items:flex-start;gap:6px;padding:14px}
+  .hs b{font-size:32px;min-width:0}
+  .hs span{font-size:12.5px}
+  .fphotos{height:460px}
+  .cout{border-left:0;border-top:1px solid var(--line)}
+}
+@media (max-width:640px){
+  .wrap{padding:0 16px}
+  header{top:52px}
+  .hd{height:66px;gap:12px}
+  .hd .tel{display:none}
+  .mnav{top:66px}
+  .logo .nm{font-size:25px}
+  .logo .sb{font-size:9px;letter-spacing:.18em}
+  .hero{padding:150px 0 70px}
+  .hero h1{font-size:46px}
+  .hero .lead{font-size:16.5px}
+  .hbtns .btn{flex:1 1 100%}
+  .hstats{gap:8px}
+  .hs b{font-size:26px}
+  .hs span{font-size:11.5px}
+  h2{font-size:38px}
+  .el{grid-template-columns:1fr}
+  .elc{min-height:360px}
+  .elc h3{font-size:38px}
+  .ficons{grid-template-columns:1fr}
+  .fphotos{height:360px}
+  .cin,.cout{padding:22px 16px}
+  .zone img{height:90px}
+  .gr{grid-template-columns:1fr}
+  .extras{grid-template-columns:1fr}
+  .pp.on{grid-template-columns:1fr}
+  .grid{columns:2;column-gap:8px}
+  .grid a{margin-bottom:8px;border-radius:10px}
+  .mph img{height:180px}
+  .mph img:first-child{height:372px}
+  .ev{grid-template-columns:1fr}
+  .rv-track{grid-auto-columns:86%}
+  .f2{grid-template-columns:1fr}
+  .form{padding:22px 16px}
+  .faq summary{font-size:22px}
+  #lb{padding:56px 6px}
+  #lb .pv,#lb .nx{top:auto;bottom:10px;transform:none}
+  .mbar{display:grid;grid-template-columns:1fr 1.4fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:70;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(11,14,12,.9);backdrop-filter:blur(14px);border-top:1px solid var(--line)}
+  .mbar .btn{height:52px;font-size:15px;padding:0 10px}
+}
+@media (prefers-reduced-motion:reduce){
+  .hero .bg,.steam i,.sparks b,.marq div{animation:none!important}
+  .reveal{opacity:1;transform:none;transition:none}
+}
+</style>
+</head>
+<body>
+
+<div class="demo">Демо-версия: сайт подготовлен как предложение для бани <b>«Здравая»</b> и не является её официальным сайтом.</div>
+
+<header id="hdr">
+  <div class="wrap hd">
+    <a href="#top" class="logo" aria-label="Здравая">
+      <svg width="34" height="40" viewBox="0 0 34 40" fill="none"><path d="M17 2c4 7 11 10 11 20a11 11 0 0 1-22 0c0-6 3-9 6-12 0 5 2 8 5 8 0-6-4-9 0-16z" fill="url(#fl)"/><path d="M17 22c2 3 4 4 4 8a4 4 0 0 1-8 0c0-2 1-4 2-5 0 2 1 3 2 3 0-2-1-4 0-6z" fill="#fff3d6" opacity=".9"/><defs><linearGradient id="fl" x1="6" y1="2" x2="28" y2="38"><stop stop-color="#ffd27d"/><stop offset=".55" stop-color="#ff8a3d"/><stop offset="1" stop-color="#d9481f"/></linearGradient></defs></svg>
+      <span><span class="nm">Здравая</span><span class="sb">баня на дровах</span></span>
+    </a>
+    <nav class="mn">
+      <a href="#steam">Баня</a><a href="#calc">Расчёт</a><a href="#prices">Цены</a><a href="#spa">Пар и SPA</a><a href="#gallery">Фото</a><a href="#reviews">Отзывы</a><a href="#contacts">Контакты</a>
+    </nav>
+    <div class="tel"><a href="tel:+79800254011">+7 980 025-40-11</a><small>открыто круглосуточно</small></div>
+    <a href="#calc" class="btn btn-fire">Забронировать</a>
+    <button class="burger" aria-label="Меню" onclick="document.querySelector('.mnav').classList.toggle('on')"><svg width="20" height="14" viewBox="0 0 20 14"><path d="M0 1h20M0 7h20M0 13h20" stroke="#f4eee4" stroke-width="2"/></svg></button>
+  </div>
+</header>
+<div class="mnav" onclick="if(event.target.tagName==='A')this.classList.remove('on')"><a href="#steam">Баня и чан</a><a href="#calc">Рассчитать стоимость</a><a href="#prices">Цены</a><a href="#spa">Парение и SPA</a><a href="#gallery">Фото</a><a href="#reviews">Отзывы</a><a href="#contacts">Контакты</a></div>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="bg" id="herobg"></div>
+  <div class="steam" id="steam"></div>
+  <div class="sparks" id="sparks"></div>
+  <div class="wrap hgrid">
+    <div>
+      <div class="eyebrow">Нижний Новгород · Приокский район · 24/7</div>
+      <h1>Баня на дровах, <em>горячий чан</em> и бассейн — только для вас</h1>
+      <p class="lead">Мягкий лёгкий пар, идеальная чистота и пар-мастера, которые знают своё дело. Приватная русская баня для семьи и компании до 20 человек, в черте города.</p>
+      <div class="hbtns">
+        <a href="#calc" class="btn btn-fire">Рассчитать вечер</a>
+        <a href="#gallery" class="btn btn-ghost">Смотреть фото</a>
+      </div>
+    </div>
+    <div class="hstats">
+      <div class="hs"><b>4,9</b><span>★★★★★<br>66 оценок в 2ГИС</span></div>
+      <div class="hs"><b>20</b><span>гостей с комфортом,<br>вмещаем до 28</span></div>
+      <div class="hs"><b>24/7</b><span>бронируйте любое время,<br>почасово и посуточно</span></div>
+    </div>
+  </div>
+  <div class="scroll-cue" aria-hidden="true"></div>
+</section>
+
+<div class="marq" aria-hidden="true"><div id="mq"></div></div>
+
+<!-- ELEMENTS -->
+<section id="steam">
+  <div class="wrap">
+    <div class="eyebrow">Три стихии «Здравой»</div>
+    <h2 class="reveal">Пар, вода и <em>живой огонь</em></h2>
+    <p class="lead reveal">Всё, за чем едут в настоящую русскую баню, собрано в одном месте и только для вашей компании.</p>
+    <div class="el">
+      <div class="elc reveal"><img data-p="w54" data-w="1080" alt="Парная бани на дровах"><div class="in"><div class="n">I</div><h3>Пар</h3><p>Печь на дровах, правильная высота полоков и форточка в парной. Пар мягкий, мелкодисперсный, прогревает, а не обжигает.</p></div></div>
+      <div class="elc reveal"><img data-p="w89" data-w="1080" alt="Горячий банный чан"><div class="in"><div class="n">II</div><h3>Вода</h3><p>Горячий чан под открытым небом, тёплый бассейн, купель и две душевые с обливными вёдрами. Контраст, после которого рождаешься заново.</p></div></div>
+      <div class="elc reveal"><img data-p="w111" data-w="1080" alt="Огонь в печи"><div class="in"><div class="n">III</div><h3>Огонь</h3><p>Берёзовые дрова, треск поленьев и запах веников. Чан топим на дровах и держим горячим всё время вашего отдыха.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="feat">
+  <div class="wrap fgrid">
+    <div class="fphotos reveal">
+      <img data-p="w119" data-w="1080" alt="Комната отдыха">
+      <img data-p="w92" data-w="640" alt="Чан во дворе зимой">
+      <img data-p="w109" data-w="640" alt="Большой стол в зоне отдыха">
+    </div>
+    <div>
+      <div class="eyebrow">Что внутри</div>
+      <h2 class="reveal">Всё для отдыха <em>большой компанией</em></h2>
+      <p class="lead reveal">Отдельный банный комплекс с парной, бассейном, огромной комнатой отдыха и двором с чаном и мангалом. Приезжайте налегке: остальное у нас.</p>
+      <div class="ficons">
+        <div class="fi reveal"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3c2 4 6 5 6 11a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 4 3 4 0-4-2-5 0-9z"/></svg></span><div><b>Парная на дровах</b><small>и помывочная с двумя душевыми</small></div></div>
+        <div class="fi reveal"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 16c2 0 2-2 4-2s2 2 4 2 2-2 4-2 2 2 4 2 2-2 4-2M2 20c2 0 2-2 4-2s2 2 4 2 2-2 4-2 2 2 4 2 2-2 4-2M7 13V5a2 2 0 0 1 4 0M13 13V5a2 2 0 0 1 4 0"/></svg></span><div><b>Тёплый бассейн и купель</b><small>для контраста после парной</small></div></div>
+        <div class="fi reveal"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="12" cy="9" rx="9" ry="3"/><path d="M3 9v6c0 2 4 3 9 3s9-1 9-3V9M8 21h8"/></svg></span><div><b>Горячий чан на улице</b><small>с травами и хвоей по желанию</small></div></div>
+        <div class="fi reveal"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20V8l8-4 8 4v12M9 20v-6h6v6"/></svg></span><div><b>Тренажёр «ПравИло»</b><small>исконно русская растяжка спины</small></div></div>
+        <div class="fi reveal"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="9" width="18" height="4" rx="1"/><path d="M5 13v7M19 13v7M8 9V5h8v4"/></svg></span><div><b>Комната отдыха с большим столом</b><small>тёплые полы, кухня, посуда, ТВ</small></div></div>
+        <div class="fi reveal"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></span><div><b>Караоке и танцпол</b><small>монитор, колонка и место потанцевать</small></div></div>
+        <div class="fi reveal"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 14h16l-2 6H6zM8 14l2-8M16 14l-2-8M12 3v3"/></svg></span><div><b>Мангал и парковка</b><small>своя бесплатная парковка у бани</small></div></div>
+        <div class="fi reveal"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M2 9a14 14 0 0 1 20 0"/><circle cx="12" cy="19.5" r="1"/></svg></span><div><b>Wi-Fi для онлайн-встреч</b><small>можно совмещать работу и отдых</small></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CALC -->
+<section class="calc-s" id="calc">
+  <div class="wrap">
+    <div class="eyebrow">Онлайн-расчёт</div>
+    <h2 class="reveal">Соберите свой вечер и <em>сразу узнайте цену</em></h2>
+    <p class="lead reveal">Выберите баню, время, гостей и дополнительные услуги. Цена считается по нашему прайсу, включая новогодние тарифы.</p>
+    <div class="calc reveal">
+      <div class="cin">
+        <div class="cblock">
+          <div class="ct">Где отдыхаем</div>
+          <div class="zones">
+            <label class="zone"><input type="radio" name="zone" value="pool" checked><span class="zc"><img data-p="w89" data-w="640" alt=""><span class="zt"><b>Баня с бассейном</b><span id="zp-pool">3 000 ₽/час</span><small>бассейн, монитор и колонка</small></span></span></label>
+            <label class="zone"><input type="radio" name="zone" value="banya"><span class="zc"><img data-p="w54" data-w="640" alt=""><span class="zt"><b>Баня на дровах</b><span id="zp-banya">2 500 ₽/час</span><small>парная и комната отдыха</small></span></span></label>
+          </div>
+        </div>
+        <div class="cblock">
+          <div class="dt2">
+            <div><div class="ct">Дата <small id="dnote">обычный тариф</small></div><input type="date" id="date"></div>
+            <div><div class="ct">Начало <small>ночь +500 ₽/ч</small></div><select id="start" class="sel" aria-label="Время начала"></select></div>
+          </div>
+        </div>
+        <div class="cblock">
+          <div class="ct">Сколько часов <output id="o-h">3 часа</output></div>
+          <input type="range" id="hours" min="3" max="12" value="4">
+          <div class="avail">
+            <div class="avh"><span id="avday">Занятость</span><span class="lg"><i class="f"></i>свободно<i class="b"></i>занято<i class="m"></i>ваше</span></div>
+            <div class="track" id="track"></div>
+            <div class="ticks"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div>
+            <div class="amsg" id="amsg"></div>
+          </div>
+        </div>
+        <div class="cblock">
+          <div class="ct">Гости <small>в цене до 6 человек</small></div>
+          <div class="gr">
+            <div class="cnt"><div class="l">Взрослые<small>от 15 лет</small></div><div class="st" data-k="ad"><button type="button">−</button><b>6</b><button type="button">+</button></div></div>
+            <div class="cnt"><div class="l">Дети 7–14<small>+500 ₽ за всё время</small></div><div class="st" data-k="kid"><button type="button">−</button><b>0</b><button type="button">+</button></div></div>
+            <div class="cnt"><div class="l">До 7 лет<small>бесплатно, до 2 детей</small></div><div class="st" data-k="baby"><button type="button">−</button><b>0</b><button type="button">+</button></div></div>
+          </div>
+        </div>
+        <div class="cblock">
+          <div class="ct">Банный чан</div>
+          <div class="pills">
+            <label class="pill"><input type="radio" name="chan" value="none"><span>Без чана</span></label>
+            <label class="pill"><input type="radio" name="chan" value="hot" checked><span>Горячий<small id="chan-hot">5 500 ₽ до 5 часов</small></span></label>
+            <label class="pill"><input type="radio" name="chan" value="cold"><span>Холодный<small>4 500 ₽</small></span></label>
+          </div>
+        </div>
+        <div class="cblock">
+          <div class="ct">Пар и SPA</div>
+          <div class="extras">
+            <label class="ex"><input type="checkbox" data-x="parInd"><span class="l">Индивидуальное парение<small>со своими вениками мастера</small></span><span class="p">4 000 ₽</span></label>
+            <label class="ex"><input type="checkbox" data-x="parGr"><span class="l">Групповое парение<small>1 000 ₽ с гостя, от 6 человек</small></span><span class="p" id="pgr">6 000 ₽</span></label>
+            <label class="ex"><input type="checkbox" data-x="salt"><span class="l">Выкатывание солью<small>SPA-процедура</small></span><span class="p">2 500 ₽</span></label>
+            <label class="ex"><input type="checkbox" data-x="soap"><span class="l">Мыльный массаж<small>с пеной на полоке</small></span><span class="p">5 000 ₽</span></label>
+            <label class="ex"><input type="checkbox" data-x="peel"><span class="l">Пилинг<small>скрабирование тела</small></span><span class="p">2 500 ₽</span></label>
+            <label class="ex"><input type="checkbox" data-x="hay"><span class="l">Матрас с сеном<small>для парения</small></span><span class="p">3 000 ₽</span></label>
+            <label class="ex"><input type="checkbox" data-x="pravilo"><span class="l">Тренажёр «ПравИло»<small>растяжка с мастером</small></span><span class="p">3 000 ₽</span></label>
+            <label class="ex"><input type="checkbox" data-x="grill"><span class="l">Мангал с углём и решёткой<small>полный комплект</small></span><span class="p">1 000 ₽</span></label>
+          </div>
+        </div>
+        <div class="cblock" style="margin-bottom:0">
+          <div class="ct">Банные мелочи</div>
+          <div class="gr">
+            <div class="cnt"><div class="l">Веники<small>дуб, берёза, пижма, полынь · 500 ₽</small></div><div class="st" data-k="ven"><button type="button">−</button><b>0</b><button type="button">+</button></div></div>
+            <div class="cnt"><div class="l">Текстиль<small>простыня, полотенце, шапка · 300 ₽</small></div><div class="st" data-k="tex"><button type="button">−</button><b>0</b><button type="button">+</button></div></div>
+            <div class="cnt"><div class="l">Арома-мочалка<small>с гелем · 400 ₽</small></div><div class="st" data-k="moch"><button type="button">−</button><b>0</b><button type="button">+</button></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="cout"><div class="cstick">
+        <div class="lbl">Ваш вечер</div>
+        <div class="sum" id="sum">0 ₽</div>
+        <div class="sub" id="sub"></div>
+        <div class="badge-ny" id="ny">С 21 декабря по 7 января действуют праздничные цены. Лучшие часы на праздники разбирают за недели вперёд.</div>
+        <ul class="lines" id="lines"></ul>
+        <button class="btn btn-fire" id="go">Забронировать этот вечер</button>
+        <div class="note">Расчёт по прайсу бани. Окончательную стоимость подтвердим при бронировании, все условия обсуждаем индивидуально.</div>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICES -->
+<section id="prices">
+  <div class="wrap">
+    <div class="eyebrow">Прайс</div>
+    <h2 class="reveal">Честные цены, <em>без мелкого шрифта</em></h2>
+    <div class="ptabs" id="ptabs">
+      <button class="on" data-p="rent">Аренда</button><button data-p="chan">Чан</button><button data-p="spa">Парение и SPA</button><button data-p="small">Банные мелочи</button>
+    </div>
+    <div class="pp on" id="pp-rent">
+      <div class="pc hot"><h3>Баня с бассейном</h3><div class="pr">3 000 ₽ <small>/ час</small></div><p>Минимум 3 часа, это 9 000 ₽ до 6 гостей.</p><ul><li>растопка бани</li><li>тёплый бассейн</li><li>чайник, микроволновка, термос, посуда</li><li>монитор и акустическая колонка</li></ul></div>
+      <div class="pc"><h3>Баня на дровах</h3><div class="pr">2 500 ₽ <small>/ час</small></div><p>Минимум 3 часа, это 7 500 ₽ до 6 гостей.</p><ul><li>растопка бани</li><li>холодная питьевая вода</li><li>чайник, микроволновка, термос, посуда</li></ul></div>
+      <div class="pc"><h3>Гости и праздники</h3><div class="pr">+1 000 ₽ <small>/ гость</small></div><ul><li>с 7-го гостя, за всё время отдыха</li><li>дети 7–14 лет: +500 ₽</li><li>до 7 лет бесплатно (не больше двух)</li><li>с 21.12 по 07.01: 3 000 и 3 500 ₽/час</li><li>ночью с 23:00 до 8:00: +500 ₽/час</li></ul></div>
+    </div>
+    <div class="pp" id="pp-chan">
+      <div class="pc hot"><h3>Горячий чан</h3><div class="pr">5 500 ₽</div><p>На время аренды бани до 5 часов, каждый следующий час +1 000 ₽. Ночью (с 23:00) 6 500 ₽ до 5 часов, продление 1 500 ₽ в час. Держим горячим весь вечер, по желанию с травами и хвоей.</p></div>
+      <div class="pc"><h3>Холодный чан</h3><div class="pr">4 500 ₽</div><p>Для любителей настоящего контраста после жаркой парной.</p></div>
+      <div class="pc"><h3>Новогодний чан</h3><div class="pr">6 500 ₽</div><p>Праздничный тариф с 21 декабря по 7 января. Снег, звёзды и пар над горячей водой.</p></div>
+    </div>
+    <div class="pp" id="pp-spa">
+      <div class="plist" style="grid-column:1/-1">
+        <div><span>Индивидуальное парение<small>пар-мастер со своими вениками</small></span><b>4 000 ₽</b></div>
+        <div><span>Групповое парение<small>от 6 человек</small></span><b>1 000 ₽ / чел.</b></div>
+        <div><span>Выкатывание солью<small>SPA-процедура</small></span><b>2 500 ₽</b></div>
+        <div><span>Мыльный массаж</span><b>5 000 ₽</b></div>
+        <div><span>Пилинг</span><b>2 500 ₽</b></div>
+        <div><span>Матрас с сеном для парения</span><b>3 000 ₽</b></div>
+        <div><span>Тренажёр «ПравИло»</span><b>3 000 ₽</b></div>
+      </div>
+    </div>
+    <div class="pp" id="pp-small">
+      <div class="plist" style="grid-column:1/-1">
+        <div><span>Веник<small>дуб, берёза, пижма, полынь</small></span><b>500 ₽</b></div>
+        <div><span>Арома-мочалка с гелем</span><b>400 ₽</b></div>
+        <div><span>Тапочки резиновые</span><b>500 ₽</b></div>
+        <div><span>Аренда текстиля<small>простыни, полотенца, шапки, тапки</small></span><b>300 ₽ / шт.</b></div>
+        <div><span>Мангал<small>уголь и решётка свои</small></span><b>500 ₽</b></div>
+        <div><span>Мангал, полный комплект<small>с углём и решёткой</small></span><b>1 000 ₽</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SPA / MASTERS -->
+<section id="spa" style="background:var(--bg2)">
+  <div class="wrap mgrid">
+    <div class="mph reveal">
+      <img data-p="w83" data-w="1080" alt="Парение с пар-мастером">
+      <img data-p="w107" data-w="640" alt="Пар-мастер за работой">
+      <img data-p="w48" data-w="640" alt="Тренажёр ПравИло">
+    </div>
+    <div>
+      <div class="eyebrow">Пар-мастера</div>
+      <h2 class="reveal">Парение, после которого <em>забываешь о спине</em></h2>
+      <p class="lead reveal">Наши банщики и массажисты с профессиональными сертификатами проведут парение и SPA-процедуры на высочайшем уровне. Запишитесь заранее, особенно на выходные.</p>
+      <div class="svc">
+        <div class="reveal"><span><b>Индивидуальное парение</b><small>со своими вениками мастера</small></span><span>4 000 ₽</span></div>
+        <div class="reveal"><span><b>Выкатывание солью</b><small>очищает и обновляет кожу</small></span><span>2 500 ₽</span></div>
+        <div class="reveal"><span><b>Мыльный массаж</b><small>облако пены на тёплом полоке</small></span><span>5 000 ₽</span></div>
+        <div class="reveal"><span><b>Тренажёр «ПравИло»</b><small>вытяжение позвоночника</small></span><span>3 000 ₽</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gal" id="gallery" style="background:var(--bg)">
+  <div class="wrap">
+    <div class="eyebrow">Галерея</div>
+    <h2 class="reveal">Загляните <em>внутрь</em></h2>
+    <div class="gfl" id="gfl"></div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<!-- EVENTS -->
+<section style="background:var(--bg2)">
+  <div class="wrap">
+    <div class="eyebrow">Поводы</div>
+    <h2 class="reveal">Праздник, который <em>запомнят</em></h2>
+    <p class="lead reveal">До 20 гостей с комфортом, большой стол, караоке и танцпол. Работаем почасово и посуточно.</p>
+    <div class="ev">
+      <div class="evc reveal"><div class="e">01</div><h3>День рождения</h3><p>Парная, чан под звёздами и стол на всю компанию. Именинник точно не забудет.</p></div>
+      <div class="evc reveal"><div class="e">02</div><h3>Корпоратив</h3><p>Команда до 20 человек, мангал, караоке и пар-мастер, который разогреет даже самых стеснительных.</p></div>
+      <div class="evc reveal"><div class="e">03</div><h3>Девичник</h3><p>Выкатывание солью, мыльный массаж, травяной чай и фотосессия в пару.</p></div>
+      <div class="evc reveal"><div class="e">04</div><h3>Мужской круг</h3><p>Жаркий пар, веники, «ПравИло» и разговоры за большим столом.</p></div>
+      <div class="evc reveal"><div class="e">05</div><h3>Вечер вдвоём</h3><p>Тишина, горячий чан и ночное небо. Время замедляется.</p></div>
+      <div class="evc reveal"><div class="e">06</div><h3>Работа и отдых</h3><p>Wi-Fi для онлайн-встречи, а после неё сразу в парную.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <div class="wrap">
+    <div class="rhead">
+      <div><div class="eyebrow">Отзывы</div><h2 class="reveal">Гости <em>возвращаются</em></h2></div>
+      <div class="score reveal"><b>4,9</b><div><span class="stars">★★★★★</span><small>66 оценок и 53 отзыва в 2ГИС</small></div></div>
+    </div>
+    <div class="rv-track">
+      <div class="rv"><div class="q">“</div><p>Внутри всё натуральное: дерево, приятный полумрак, грамотная вентиляция. Порадовала идеальная чистота. После трёх часов почувствовали себя так, будто скинули десяток лет. Теперь это наше любимое место для воскресного детокса.</p><div class="who"><b>Юлия К.</b><small>май 2026</small></div></div>
+      <div class="rv"><div class="q">“</div><p>Отличная баня! Всё на высшем уровне: идеальная чистота, отличный пар. Есть просторная комната отдыха и зона с бассейном и душем. Так же очень классный чан. Хозяева очень гостеприимные.</p><div class="who"><b>Анастасия С.</b><small>октябрь 2026</small></div></div>
+      <div class="rv"><div class="q">“</div><p>Редкая возможность встретить баню, построенную по всем правилам. И печь, и полоки на нужной высоте, и форточка в парной — всё вместе создаёт идеальные условия для парения.</p><div class="who"><b>Александр Т.</b><small>январь 2026</small></div></div>
+      <div class="rv"><div class="q">“</div><p>Очень просторно, красиво, комфортно. Всё сделано как для себя. Есть и кухни, и столы для компаний, даже место, где можно потанцевать. Баня на природе, рядом тихо и спокойно.</p><div class="who"><b>Лила</b><small>сентябрь 2026</small></div></div>
+      <div class="rv"><div class="q">“</div><p>Были с семьёй, все под впечатлением, и дети тоже: плавали в бассейне. Топят горячо, но комфортно. Очень понравилось, чисто и уютно.</p><div class="who"><b>Елена Г.</b><small>июнь 2026</small></div></div>
+      <div class="rv"><div class="q">“</div><p>Отличная баня на дровах, жаркая печка, есть купель, всё чистенько. Нам очень понравилось, приедем ещё!</p><div class="who"><b>Юлия Е.</b><small>июль 2026</small></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOK -->
+<section class="book" id="contacts">
+  <div class="wrap bgrid">
+    <div>
+      <div class="eyebrow">Бронирование</div>
+      <h2 class="reveal">Забронируйте <em>свой вечер</em></h2>
+      <p class="lead reveal">Оставьте заявку, и мы подтвердим время. В выходные и праздники лучшие часы бронируют за недели вперёд.</p>
+      <div class="contacts">
+        <a class="ci" href="tel:+79800254011"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span><span><small>Телефон, звонки и сообщения</small><b>+7 980 025-40-11</b></span></a>
+        <div class="ci"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s7-6 7-12a7 7 0 0 0-14 0c0 6 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg></span><span><small>Адрес</small><b>ул. Героя Борисова, 70а</b><small>Приокский район, рядом с ул. Ларина</small></span></div>
+        <div class="ci"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span><small>Режим работы</small><b>Круглосуточно, без выходных</b></span></div>
+      </div>
+      <div class="map"><iframe loading="lazy" title="Баня Здравая на карте" src="https://www.openstreetmap.org/export/embed.html?bbox=43.9978%2C56.2282%2C44.0198%2C56.2371&layer=mapnik&marker=56.232669%2C44.008848"></iframe></div>
+      <div class="routes"><a class="btn btn-ghost" target="_blank" rel="noopener" href="https://yandex.ru/maps/?rtext=~56.232669%2C44.008848&rtt=auto">Маршрут в Яндекс Картах</a><a class="btn btn-ghost" target="_blank" rel="noopener" href="https://2gis.ru/n_novgorod/firm/70000001059469974">Открыть в 2ГИС</a></div>
+    </div>
+    <form class="form reveal" id="form" novalidate>
+      <div class="f2">
+        <label class="fl"><span>Имя</span><input name="name" placeholder="Как к вам обращаться" autocomplete="name"></label>
+        <label class="fl"><span>Телефон *</span><input name="phone" type="tel" placeholder="+7 (___) ___-__-__" autocomplete="tel"></label>
+      </div>
+      <div class="f2">
+        <label class="fl"><span>Дата</span><input name="date" type="date"></label>
+        <label class="fl"><span>Время начала</span><input name="time" type="time" value="18:00"></label>
+      </div>
+      <label class="fl"><span>Комментарий и расчёт</span><textarea name="comment" id="comment" placeholder="Например: баня с бассейном на 4 часа, 8 гостей, горячий чан и парение"></textarea></label>
+      <button class="btn btn-fire" type="submit">Отправить заявку</button>
+      <div class="pv">Нажимая кнопку, вы соглашаетесь на обработку персональных данных</div>
+    </form>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section>
+  <div class="wrap">
+    <div style="text-align:center"><div class="eyebrow">Вопросы</div><h2>Частые <em>вопросы</em></h2></div>
+    <div class="faq">
+      <details open><summary>Какое минимальное время аренды?</summary><p>3 часа. Это 7 500 ₽ за баню на дровах или 9 000 ₽ за баню с бассейном для компании до 6 человек.</p></details>
+      <details><summary>Сколько человек можно привести?</summary><p>Комфортно до 20 гостей, вмещаем до 28. В цене аренды до 6 человек, каждый следующий взрослый +1 000 ₽ за всё время, дети 7–14 лет +500 ₽, до 7 лет бесплатно (не больше двух).</p></details>
+      <details><summary>Как работает горячий чан?</summary><p>Растапливаем его на дровах и держим горячим всё время вашего отдыха. Цена 5 500 ₽ на аренду до 5 часов, каждый следующий час +1 000 ₽. Ночью, если аренда начинается после 23:00, 6 500 ₽ до 5 часов и 1 500 ₽ за каждый час продления. Холодный чан стоит 4 500 ₽.</p></details>
+      <details><summary>Нужно ли брать что-то с собой?</summary><p>Можно приехать налегке: в аренду есть простыни, полотенца, шапки и тапочки, в продаже веники, травяной чай, мёд и соль для выкатывания. В комнате отдыха есть чайник, микроволновка, термос и посуда.</p></details>
+      <details><summary>Какие цены на новогодние праздники?</summary><p>С 21 декабря по 7 января баня стоит 3 000 ₽/час, баня с бассейном 3 500 ₽/час, горячий чан 6 500 ₽. Праздничные даты разбирают заранее.</p></details>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap ft">
+    <a href="#top" class="logo"><svg width="28" height="34" viewBox="0 0 34 40" fill="none"><path d="M17 2c4 7 11 10 11 20a11 11 0 0 1-22 0c0-6 3-9 6-12 0 5 2 8 5 8 0-6-4-9 0-16z" fill="#ff8a3d"/></svg><span><span class="nm">Здравая</span><span class="sb">баня на дровах · Нижний Новгород</span></span></a>
+    <div>ул. Героя Борисова, 70а · круглосуточно<br>Демо-версия сайта, подготовлена как предложение</div>
+    <a href="tel:+79800254011" style="font-weight:700;font-size:18px;color:var(--ink)">+7 980 025-40-11</a>
+  </div>
+</footer>
+
+<div class="mbar"><a href="tel:+79800254011" class="btn btn-ghost">Позвонить</a><a href="#calc" class="btn btn-fire">Рассчитать вечер</a></div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true">
+  <div class="mbox">
+    <button class="mclose" aria-label="Закрыть" onclick="document.getElementById('modal').classList.remove('on')">×</button>
+    <h3>Заявка готова</h3>
+    <p>Мы скопировали текст заявки. Отправьте его нам удобным способом, и мы подтвердим время.</p>
+    <pre id="mtext"></pre>
+    <div class="bt">
+      <a class="btn btn-fire" href="https://vk.me/banya_massaj_nn" target="_blank" rel="noopener">Отправить во ВКонтакте</a>
+      <a class="btn btn-ghost" href="https://t.me/+79800254011" target="_blank" rel="noopener">Отправить в Telegram</a>
+      <a class="btn btn-ghost" href="tel:+79800254011">Позвонить</a>
+    </div>
+  </div>
+</div>
+<div class="modal" id="bk" role="dialog" aria-modal="true" aria-labelledby="bkh">
+  <div class="mbox">
+    <button class="mclose" aria-label="Закрыть" type="button" data-close>×</button>
+    <div id="bkform">
+      <h3 id="bkh">Бронь</h3>
+      <p class="bksum" id="bksum"></p>
+      <div class="seg" role="radiogroup" aria-label="Как подтверждать бронь">
+        <label><input type="radio" name="bmode" value="auto" checked><span>Сразу, автоматически</span></label>
+        <label><input type="radio" name="bmode" value="admin"><span>Через администратора</span></label>
+      </div>
+      <p class="bknote" id="bknote"></p>
+      <label class="fl"><span>Имя *</span><input id="bkname" autocomplete="name" placeholder="Как к вам обращаться" maxlength="80"></label>
+      <label class="fl"><span>Телефон *</span><input id="bkphone" type="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__" maxlength="40"></label>
+      <div class="bkerr" id="bkerr" role="alert"></div>
+      <button class="btn btn-fire" id="bkgo" type="button">Забронировать</button>
+      <div class="bkpv">Это демо: переключатель режима показан для примера, на сайте будет один режим, который выберете вы.</div>
+    </div>
+    <div id="bkdone" hidden>
+      <h3 id="bkdh"></h3>
+      <p id="bkdp"></p>
+      <button class="btn btn-fire" type="button" data-close>Готово</button>
+    </div>
+  </div>
+</div>
+<div id="lb" role="dialog" aria-modal="true"><button class="x" aria-label="Закрыть">×</button><button class="pv" aria-label="Назад">‹</button><img alt=""><button class="nx" aria-label="Вперёд">›</button></div>
+
+<script>
+/* photos (ВКонтакте группы бани) */
+const P={
+ w45:['2','ig2/yNuRCib6zPCNdkrZFPZ_2Mx8_LzEIT4PATor6m_w-Bytava0hYcb-nbIPakcSql4euWFSEyeiXT6GfpwBOYLssR_','32x43,48x64,72x96,108x144,160x213,240x320,360x480,480x640,540x720,640x853,720x960,960x1280','steam','Печь в парной'],
+ w46:['38','ig2/AQy55AW6qXrXfyfQuwL8L7nOKYGO7SGRgQMrtcRTgt0SKGTEvsjQN5oUdAxnlUa9fNWsyp-QTkolUsHsMWZ2_Jq6','32x43,48x64,72x96,108x144,160x213,240x320,360x480,480x640,540x720,640x853,720x960,960x1280','steam','Камни'],
+ w48:['47','ig2/gdfLyJorXr7znjyT-SBCJfXAcOKTmRiggSmbuYrdCf50z5u6O2z-CXlIqAk59FA_CNnk0P9ptmlm3Y_T0XUIGZk_4sm6zA','32x21,48x32,72x48,108x72,160x107,240x160,360x240,480x320,540x360,640x426,720x480,1080x720,1280x853,1440x960,2560x1706','par','Тренажёр «ПравИло»'],
+ w51:['84','ig2/fnW6pysRbfIN08tfGyr4xxrGTJhko7yDLpvcMmwCaa4yuwxOMT_ZdkF5d7B5BW9zJLmOhTSN1LMfJCtl8Q43fpwf','32x21,48x32,72x48,108x72,160x107,240x160,360x240,480x320,540x360,640x426,720x480,1080x720,1280x853,1440x960,2560x1706','steam','Веник в парной'],
+ w52:['40','ig2/-Y9lk4sb9j750ZNTMKqsfD8p-v2jasYiIDNLPIMwgea-1Keop-hT58KTjc5_1lZA9_51gA_xpKeI4fRlucsiZJKvTnzqIQ','32x21,48x32,72x48,108x72,160x107,240x160,360x240,480x320,540x360,640x426,720x480,1080x720,1280x853','steam','Парная'],
+ w53:['77','ig2/plo6waJzxEYdoJwMDxAAlW1ZZJWAbiZ0qLTZk-t9vRjj0fknSUh1orpixvIRYhGB0gq31gntEcRRT01JP-o0Oubg59HLgg','32x21,48x32,72x48,108x72,160x107,240x160,360x240,480x320,540x360,640x426,720x480,1080x720,1280x853,1440x960,2560x1706','par','Пар-мастер'],
+ w54:['68','ig2/ijyXomZh_FV9HCUHGp1ZugD6b7sf0Z2y8nqeIZVd3K_e7CuUdOwMCKHX2Sj7K6SzYPLxdR3Z_DiRSzQkXkfDNPj9','32x24,48x36,72x54,108x81,160x120,240x180,360x270,480x360,540x405,640x480,720x540,1080x810,1280x960,1440x1080,2560x1920','steam','Парная на дровах'],
+ w55:['84','ig2/sRYh4jnAR6nyXkGYmFZbVpDK4_HdlMG3FUGtdecCtmp9vly3c_ouHs3zOuusUoDl2wr2juI8LJnpnT6jdxllj1_7','32x21,48x32,72x48,108x72,160x107,240x160,360x240,480x320,540x360,640x426,720x480,1080x720,1280x853','par','Парение вениками'],
+ w58:['2','ig2/r4vnWWmjGvW2pjY_QxFFILBVRXh51JE8qxNndbT2qLjdoY7F9J2-9wIFGGg7g2mV41ROv59b7Wr49dQ7rph1pVEw','32x21,48x32,72x48,108x72,160x107,240x160,360x240,480x320,540x360,640x427,720x480,735x490','steam','Веники и шапка'],
+ w83:['37','ig2/y3wHQqO1UrzCevOj8WtJEIIBcyrXEGgEA45j6UDooE-eOGUtVT0BTzuwLKNS49q00Oyc1CV1A3XNou1yCcWGRahl','32x21,48x32,72x48,108x72,160x107,240x160,360x240,480x320,540x360,640x427,720x480,1080x720,1280x853,1440x960,2560x1707','par','Парение'],
+ w84:['45','ig2/6IMc5ONtq-bBL20zC5zAmjoiX2ZnaS1tfmzX0l7dNy1anJPYPrbu_Hm9n0hno9kDrMScq3Q7QhoZNa4iZJKaGAU-','32x21,48x32,72x48,108x72,160x107,240x160,360x240,480x320,540x360,640x427,720x480,1080x720,1280x853,1440x960,2560x1707','chan','В горячем чане'],
+ w88:['68','ig2/R17_8ehnVpaP-IAr8u_iz2sM4cMEpxth9PL_Oh24g-UP4tq4657HT04vFAoFLZD58J6NatxZ-t8A1yfPnSYwqD1I','32x21,48x32,72x48,108x72,160x107,240x160,360x240,480x320,540x360,640x427,720x480,1080x720,1280x853,1440x960,2560x1707','chan','Чан топится на дровах'],
+ w89:['66','ig2/FC5ypNbGgYcmRj5YqH56iUptLLdZrBbRbHI2iBoNvIU34zmiqwGn3iKW_zIotIdZ7k_GfgpoP3ptASKqmO4pPlmV','32x21,48x32,72x48,108x72,160x107,240x160,360x240,480x320,540x360,640x427,720x480,1080x720,1280x853,1440x960,2560x1707','chan','Пар над чаном'],
+ w90:['47','ig2/LPaTxuB_4XzSxnqWyXQb-PQv3CiLoWGb6Md5xzGVdqoC-3vb61JfUGAxbipPNnOgywDl2uPr3i9QyESotiC4j12v','32x21,48x32,72x48,108x72,160x107,240x160,360x240,480x320,540x360,640x427,720x480,1080x720,1280x853,1440x960,2560x1707','chan','Веник на снегу'],
+ w91:['39','ig2/yvyw9fdL_jKAsm5Pgrh0UJDBuKYMEhoEQ1ifvErZj-SHUGc19ZRYmFZJW309XokhuORanpj121CcInTPCxzZx0Q4VBU7Fg','32x21,48x32,72x48,108x72,160x107,240x160,360x240,480x320,540x360,640x427,720x480,1080x720,1280x853,1440x960,2560x1707','steam','Берёзовые дрова'],
+ w92:['71','ig2/dOHFpwwmtlKxqP0JjaA49XqhiA_j0uKQPhkog1r2kdTGjklzeZmS8nCPFGO27QBho__ojF0ddhnFt_hPIFKdpYUQ3WIuaA','32x21,48x32,72x48,108x72,160x107,240x160,360x240,480x320,540x360,640x427,720x480,1080x720,1280x853,1440x960,2560x1707','chan','Двор с чаном'],
+ w93:['9','ig2/stJxxTrH2jTchgV6TeHtIiC5ofgvsjt6Luwqk71JWgrPeKtabOC1AokAHvrQanR1ssqvFwK9HMZJwWxk7wKxvJdt','32x21,48x32,72x48,108x72,160x107,240x160,360x240,480x320,540x360,640x427,720x480,1080x720,1280x853,1440x960,2560x1707','chan','Чан зимой'],
+ w107:['9','ig2/ExCSdSu0iKQ0I45aJb6roq0qHKnEsFGGtKb-rSlk_sZAi3Nsiixbr-E10EUG1fhM0q2Fd20IwtoMzZm_ycJ_4it1','32x43,48x64,72x96,108x144,160x213,240x320,360x480,480x640,540x720,640x853,720x960,960x1280','par','Пар-мастер за работой'],
+ w109:['82','ig2/UAJgpIDKGKqA70kNtkjWUmFGYI8bwZAKIpcmu7SDFLc5ssxlCAOea9Ij8Fs-awQpRXrhZV2ZJDMOgPrPA5ezGrvW','32x21,48x32,72x48,108x72,160x107,240x160,360x240,480x320,540x360,640x426,720x480,1080x720,1280x853','rest','Стол в зоне отдыха'],
+ w110:['82','ig2/Bppn5MLD9y0Hvx0DlJJ_wOTmPLm3cGM_xyWepvImzNj0s1rz-xo91yqzKsZx1NxuJzoZV29Bb7yxxV9I9aIVlyzm','32x21,48x32,72x48,108x72,160x107,240x160,360x240,480x320,540x360,640x426,720x480,1080x720,1280x853','chan','Отдых в чане'],
+ w111:['47','ig2/slA_hWq39KrAJOK8CaB_zSPzekdp0vDBJWfxsBiJTQblYqg-niHwhXk86ws1gI29Hn6oqV9lhTdkaZefgKCMrDn4','32x48,48x72,72x108,108x162,160x240,240x360,360x540,480x720,540x810,640x960,720x1080,853x1280','steam','Огонь в печи'],
+ w112:['54','ig2/xOVJLfE73XtRD69XmWLV75iG7Q_OwfYHDsF2vYGobxSIaje7hZM89B3VOAeNJapRM8MSuE4jQ9GbJJJI0Z3ufvGO','32x43,48x64,72x96,108x144,160x213,240x320,360x480,480x640,540x720,640x853,720x960,960x1280','rest','С вениками'],
+ w114:['65','ig2/9j97vK6KhKzU685roaQ5RMTJ8vRr60qqVaAXWoh4mqLQQpyugtUTu1yCYIp5-P0cPVSbS_VnBbzpT_O_diFQh_3x','32x21,48x32,72x48,108x72,160x107,240x160,360x240,480x320,540x360,640x426,720x480,1080x720,1280x853','chan','Горячий чан'],
+ w117:['46','ig2/VHB07M3_jLYiR2a3NU6b3yQ1h77No4KusBPDeu15F3EY8nrTgfa7gWw-gaC-lBaGf0yBJRzSz10TAnw_JjLB0QqH','32x21,48x32,72x48,108x72,160x107,240x160,360x240,480x320,540x360,640x427,720x480,1080x720,1280x853,1440x960,1920x1280','rest','Интерьер'],
+ w118:['84','ig2/y3iFaVXkYXQDoZWNnssn64WLQuh2T5AbWSr4yWk11IV9UU_vvjJ2tYTRxoixHyKltWO_Mi95zIYcHC945Q9FFzU7','32x21,48x32,72x48,108x72,160x107,240x160,360x240,480x320,540x360,640x427,720x480,1080x720,1280x853,1440x960,1920x1280','rest','Душевые'],
+ w119:['40','ig2/sA9hHuc3gZ2vV3eFMqddwFkxKHS9GQCJXdD_GLIn1qcBruXyfXunu7rcxTNslIQDKO-ERJ7lNOnQaiJy29ib0StR','32x21,48x32,72x48,108x72,160x107,240x160,360x240,480x320,540x360,640x427,720x480,1080x720,1280x853,1440x960,1920x1280','rest','Комната отдыха'],
+ w41:['4','ig2/872IilsLUzv2WFR3P4RIdC2GPwwUwpQWKri-wKdu_HDahd1ErDQufxVo7GwyUHYXR4QP751QlXwSd5AZ6cwDzMwiEKUQXg','32x43,48x64,72x96,108x144,160x213,240x320,360x480,480x640,540x720,640x853,720x960,960x1280','chan','Компания в чане']
+};
+const ALT=['70','62','72','80','45','48','16','4','9'];
+addEventListener('error',e=>{const i=e.target;if(i.tagName!=='IMG'||!/vkuserphoto|userapi/.test(i.src))return;const n=+(i.dataset.try||0);if(n>=ALT.length+1)return;i.dataset.try=n+1;if(n===ALT.length){i.src=i.src.replace('vkuserphoto.ru','userapi.com');return}i.src=i.src.replace(/sun9-\d+/,'sun9-'+ALT[n])},true);
+function src(k,w){const p=P[k];const mx=+p[2].split(',').pop().split('x')[0];let u='https://sun9-'+p[0]+'.vkuserphoto.ru/s/v1/'+p[1]+'.jpg?quality=95&as='+p[2];if(w&&w<mx)u+='&cs='+w+'x0';return u}
+document.querySelectorAll('img[data-p]').forEach(i=>{i.src=src(i.dataset.p,+i.dataset.w||640);i.loading='lazy';i.decoding='async'});
+/* hero bg with preload fallback */
+(()=>{const u=src('w89',1920);const im=new Image();im.onload=()=>document.getElementById('herobg').style.backgroundImage='url("'+im.src+'")';im.dataset.try=0;im.src=u;})();
+
+/* steam & sparks */
+(()=>{const s=document.getElementById('steam');for(let i=0;i<9;i++){const e=document.createElement('i');e.style.left=(Math.random()*100-15)+'%';e.style.animationDuration=(14+Math.random()*12)+'s';e.style.animationDelay=(-Math.random()*20)+'s';e.style.setProperty('--dx',(Math.random()*16-8)+'vw');s.appendChild(e)}
+ const k=document.getElementById('sparks');for(let i=0;i<26;i++){const b=document.createElement('b');b.style.left=(55+Math.random()*45)+'%';b.style.animationDuration=(5+Math.random()*7)+'s';b.style.animationDelay=(-Math.random()*10)+'s';b.style.setProperty('--dx',(Math.random()*120-60)+'px');b.style.transform='scale('+(.5+Math.random())+')';k.appendChild(b)}})();
+/* marquee */
+(()=>{const w=['Мягкий пар','Горячий чан','Тёплый бассейн','Пар-мастера','Выкатывание солью','Тренажёр «ПравИло»','Караоке и танцпол','До 20 гостей','Круглосуточно'];const h=w.map(x=>'<span>'+x+'</span>').join('');document.getElementById('mq').innerHTML=h+h})();
+
+/* header */
+const hdr=document.getElementById('hdr');addEventListener('scroll',()=>hdr.classList.toggle('sc',scrollY>40),{passive:true});
+/* reveal */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach((el,i)=>{el.style.transitionDelay=((i%4)*80)+'ms';io.observe(el)});
+
+/* calculator */
+const $=id=>document.getElementById(id);
+const S={ad:6,kid:0,baby:0,ven:0,tex:0,moch:0};
+const LIM={ad:[1,28],kid:[0,10],baby:[0,2],ven:[0,20],tex:[0,40],moch:[0,20]};
+const rub=n=>Math.round(n).toLocaleString('ru-RU')+' ₽';
+const hw=h=>h+' '+(h%10===1&&h%100!==11?'час':(h%10>=2&&h%10<=4&&(h%100<10||h%100>=20)?'часа':'часов'));
+const isNY=d=>{if(!d)return false;const m=d.getMonth()+1,day=d.getDate();return (m===12&&day>=21)||(m===1&&day<=7)};
+/* занятость: настоящая, из базы броней (Supabase). Часы от полуночи выбранного дня по Москве, 0..48 */
+const API='https://crfaqlmlbtegyobzwhny.supabase.co', AKEY='sb_publishable_Tb8HJwPWbDJ5IqrnRjaohA_aN4B5i1p';
+const ZK=z=>z==='pool'?'pool':'wood';
+const BC={}; const BST={}; let touched=false;
+const mskNow=()=>{const n=new Date(Date.now()+(180+new Date().getTimezoneOffset())*6e4);return {d:n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0'),h:n.getHours()+n.getMinutes()/60}};
+const busyAll=(dv,zone)=>{const L=(BC[dv+ZK(zone)]||[]).slice();const m=mskNow();if(dv&&dv===m.d)L.push([0,Math.ceil(m.h),'past']);return L};
+const busyFor=(dv,zone)=>busyAll(dv,zone).filter(([a])=>a<24).map(([a,b,t])=>[a,Math.min(b,24),t]);
+const clashAt=(dv,zone,st,h)=>busyAll(dv,zone).some(([a,b])=>st<b&&st+h>a);
+async function loadBusy(dv,zone,quiet){if(!dv)return;const k=dv+ZK(zone);if(!quiet)BST[k]=BST[k]||'load';
+ try{const r=await fetch(API+'/rest/v1/rpc/busy_slots',{method:'POST',headers:{'content-type':'application/json',apikey:AKEY},body:JSON.stringify({p_date:dv,p_zone:ZK(zone)})});
+  if(!r.ok)throw 0;BC[k]=(await r.json()).map(x=>[+x.a,+x.b,x.st]);BST[k]='ok'}catch(_){if(BST[k]!=='ok')BST[k]='err'}
+ const cz=document.querySelector('input[name=zone]:checked').value;
+ if($('date').value===dv&&cz===zone){if(!touched&&clashAt(dv,zone,+$('start').value,+$('hours').value)){const f=freeFrom(dv,zone,+$('hours').value,15);if(f!==null)$('start').value=f}calc()}}
+const curKey=()=>[$('date').value,document.querySelector('input[name=zone]:checked').value];
+setInterval(()=>{if(!document.hidden){const [d,z]=curKey();loadBusy(d,z,true)}},15000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){const [d,z]=curKey();loadBusy(d,z,true)}});
+const freeFrom=(dv,zone,h,from)=>{for(let k=1;k<24;k++){const x=(from+k)%24;if(x>=10&&!clashAt(dv,zone,x,h))return x}for(let k=1;k<24;k++){const x=(from+k)%24;if(!clashAt(dv,zone,x,h))return x}return null};
+let animFrom=0;
+function animate(to){const el=$('sum');const from=animFrom;animFrom=to;const t0=performance.now();const step=t=>{const k=Math.min(1,(t-t0)/450);const e=1-Math.pow(1-k,3);el.textContent=rub(from+(to-from)*e);if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
+function calc(){
+ const zone=document.querySelector('input[name=zone]:checked').value;
+ const dv=$('date').value; const d=dv?new Date(dv+'T12:00'):null; const ny=isNY(d);
+ const rate=zone==='pool'?(ny?3500:3000):(ny?3000:2500);
+ $('zp-pool').textContent=(ny?'3 500':'3 000')+' ₽/час'; $('zp-banya').textContent=(ny?'3 000':'2 500')+' ₽/час';
+ $('dnote').textContent=ny?'праздничный тариф':'обычный тариф'; $('ny').classList.toggle('on',ny);
+ const h=+$('hours').value; $('o-h').textContent=hw(h);
+ const st=+$('start').value; const en=st+h;
+ let night=0; for(let x=st;x<en;x++){const hh=x%24; if(hh>=23||hh<8) night++}
+ const bk=dv+ZK(zone); if(dv&&!BST[bk])loadBusy(dv,zone);
+ const busy=busyFor(dv,zone); const dayEnd=Math.min(en,24);
+ const clash=clashAt(dv,zone,st,h);
+ $('track').innerHTML=busy.map(([a,b,t])=>'<i class="busy'+(t==='past'?' past':'')+'" style="left:'+(a/24*100)+'%;width:'+((b-a)/24*100)+'%"></i>').join('')+'<i class="mine'+(clash?' bad':'')+'" style="left:'+(st/24*100)+'%;width:'+((dayEnd-st)/24*100)+'%"></i>';
+ $('avday').textContent='Занятость '+(d?d.toLocaleDateString('ru-RU',{day:'numeric',month:'long'}):'');
+ const fmt=x=>String(x%24).padStart(2,'0')+':00';
+ $('amsg').className='amsg'+(clash?' bad':'');
+ const alt=clash?freeFrom(dv,zone,h,st):null;
+ const bs=BST[bk];
+ $('amsg').innerHTML=clash?'Это время уже занято.'+(alt!==null?' <button type="button" class="altb" data-s="'+alt+'">Свободно с '+fmt(alt)+' — выбрать</button>':' Выберите другую дату.'):(bs==='load'?'Проверяю, свободно ли это время…':bs==='err'?'Не получилось загрузить занятость. Свободно ли время, проверим при бронировании.':'Свободно: '+fmt(st)+'–'+fmt(en)+(en>24?' (следующего дня)':'')+'.<br><small>Занятость живая: как только кто-то бронирует, это время становится серым у всех.</small>');
+ $('go').disabled=clash; $('go').textContent=clash?'Это время занято':'Забронировать этот вечер';
+ const chan=document.querySelector('input[name=chan]:checked').value;
+ const nightSt=st>=23||st<8; const hotBase=(ny||nightSt)?6500:5500; const hotExt=nightSt?1500:1000; $('chan-hot').textContent=((ny||nightSt)?'6 500':'5 500')+' ₽ до 5 часов';
+ const L=[]; let sum=0; const add=(n,v)=>{if(v){L.push([n,v]);sum+=v}};
+ add((zone==='pool'?'Баня с бассейном':'Баня на дровах')+', '+hw(h)+' × '+rub(rate),rate*h);
+ add('Ночные часы (23:00–08:00): '+night+' × 500 ₽',night*500);
+ const extraAd=Math.max(0,S.ad-6); add('Гости сверх 6: '+extraAd+' × 1 000 ₽',extraAd*1000);
+ add('Дети 7–14 лет: '+S.kid+' × 500 ₽',S.kid*500);
+ if(chan==='hot'){add('Горячий чан'+(nightSt?' ночной':'')+(h>5?' + '+(h-5)+' ч × '+rub(hotExt):''),hotBase+Math.max(0,h-5)*hotExt)}
+ if(chan==='cold') add('Холодный чан',4500);
+ const guests=S.ad+S.kid+S.baby; const gr=Math.max(6,S.ad+S.kid); $('pgr').textContent=rub(gr*1000);
+ const X={parInd:['Индивидуальное парение',4000],parGr:['Групповое парение, '+gr+' чел.',gr*1000],salt:['Выкатывание солью',2500],soap:['Мыльный массаж',5000],peel:['Пилинг',2500],hay:['Матрас с сеном',3000],pravilo:['Тренажёр «ПравИло»',3000],grill:['Мангал, полный комплект',1000]};
+ document.querySelectorAll('[data-x]').forEach(c=>{if(c.checked){const x=X[c.dataset.x];add(x[0],x[1])}});
+ add('Веники: '+S.ven+' × 500 ₽',S.ven*500); add('Текстиль: '+S.tex+' × 300 ₽',S.tex*300); add('Арома-мочалки: '+S.moch+' × 400 ₽',S.moch*400);
+ $('lines').innerHTML=L.map(l=>'<li><span>'+l[0]+'</span><b>'+rub(l[1])+'</b></li>').join('');
+ $('sub').textContent=guests+' '+(guests%10===1&&guests%100!==11?'гость':(guests%10>=2&&guests%10<=4&&(guests%100<10||guests%100>=20)?'гостя':'гостей'))+' · '+Math.round(sum/Math.max(1,guests)).toLocaleString('ru-RU')+' ₽ с человека';
+ animate(sum);
+ window.__cstart=fmt(st); window.__csum=sum; window.__cbook={zr:zone,zone:ZK(zone),date:dv,start:st,hours:h,total:sum,label:(zone==='pool'?'Баня с бассейном':'Баня на дровах')+' · '+(d?d.toLocaleDateString('ru-RU',{weekday:'short',day:'numeric',month:'long'}):'')+', '+fmt(st)+'–'+fmt(en)+' · '+rub(sum)};
+ window.__ctext=(zone==='pool'?'Баня с бассейном':'Баня на дровах')+', с '+fmt(st)+', '+hw(h)+', гостей: '+S.ad+(S.kid?' + детей 7–14: '+S.kid:'')+(S.baby?' + малышей: '+S.baby:'')+(chan==='hot'?', горячий чан':chan==='cold'?', холодный чан':'')+L.slice(1).filter(l=>!/Гости|Дети|чан/.test(l[0])).map(l=>', '+l[0].toLowerCase()).join('')+'. Расчёт на сайте: '+rub(sum)+'.';
+ window.__cdate=dv;
+}
+document.querySelectorAll('.st').forEach(s=>{const k=s.dataset.k,b=s.querySelector('b');s.querySelectorAll('button').forEach((btn,i)=>btn.onclick=()=>{S[k]=Math.max(LIM[k][0],Math.min(LIM[k][1],S[k]+(i?1:-1)));b.textContent=S[k];calc()})});
+document.querySelectorAll('#calc input, #calc select').forEach(i=>i.addEventListener('input',calc));
+(()=>{const t=new Date();t.setDate(t.getDate()+(6-t.getDay()+7)%7||7);$('date').value=t.toISOString().slice(0,10);$('date').min=new Date().toISOString().slice(0,10)})();
+$('start').innerHTML=Array.from({length:24},(_,i)=>'<option value="'+i+'"'+(i===16?' selected':'')+'>'+String(i).padStart(2,'0')+':00'+((i>=23||i<8)?' · ночь':'')+'</option>').join('');
+$('start').addEventListener('input',()=>touched=true);
+$('amsg').addEventListener('click',e=>{const b=e.target.closest('.altb');if(b){touched=true;$('start').value=b.dataset.s;calc()}});
+calc();
+$('go').onclick=()=>openBk();
+function toForm(){$('comment').value=window.__ctext;document.querySelector('#form [name=date]').value=window.__cdate||'';document.querySelector('#form [name=time]').value=window.__cstart||'18:00';$('contacts').scrollIntoView({behavior:'smooth'});setTimeout(()=>document.querySelector('#form [name=phone]').focus({preventScroll:true}),800)};
+
+/* price tabs */
+document.querySelectorAll('#ptabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#ptabs button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.pp').forEach(p=>p.classList.toggle('on',p.id==='pp-'+b.dataset.p))});
+
+/* gallery */
+const CATS=[['all','Все'],['steam','Парная'],['chan','Чан'],['par','Парение'],['rest','Отдых']];
+const ORDER=['w89','w54','w88','w83','w119','w92','w51','w84','w111','w53','w109','w93','w46','w114','w48','w58','w117','w90','w110','w55','w91','w41','w118','w107','w112','w45','w52'];
+let cat='all',cur=[];
+const gfl=$('gfl'),grid=$('grid');
+gfl.innerHTML=CATS.map(([k,n])=>'<button data-c="'+k+'"'+(k==='all'?' class="on"':'')+'>'+n+'</button>').join('');
+function render(){cur=ORDER.filter(k=>cat==='all'||P[k][3]===cat);grid.innerHTML=cur.map((k,i)=>'<a href="'+src(k,1280)+'" data-i="'+i+'"><img loading="lazy" decoding="async" src="'+src(k,640)+'" alt="'+P[k][4]+'"></a>').join('')}
+gfl.onclick=e=>{const b=e.target.closest('button');if(!b)return;gfl.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));cat=b.dataset.c;render()};
+render();
+const lb=$('lb'),lbi=lb.querySelector('img');let li=0;
+function show(i){li=(i+cur.length)%cur.length;lbi.dataset.try=0;lbi.src=src(cur[li],1600)}
+grid.onclick=e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();show(+a.dataset.i);lb.classList.add('on');document.body.style.overflow='hidden'};
+const closeLb=()=>{lb.classList.remove('on');document.body.style.overflow=''};
+lb.querySelector('.x').onclick=closeLb;lb.querySelector('.pv').onclick=()=>show(li-1);lb.querySelector('.nx').onclick=()=>show(li+1);lb.onclick=e=>{if(e.target===lb)closeLb()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeLb();$('modal').classList.remove('on')}if(!lb.classList.contains('on'))return;if(e.key==='ArrowLeft')show(li-1);if(e.key==='ArrowRight')show(li+1)});
+let tx=0;lb.addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});lb.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)show(li+(d<0?1:-1))});
+
+/* бронь с сайта: отправка в базу, уведомление администратору в Telegram */
+const bk=$('bk');
+const bmode=()=>document.querySelector('input[name=bmode]:checked').value;
+const BN={auto:'Время закрепится за вами сразу, администратор получит уведомление.',admin:'Администратор подтвердит бронь в Telegram. Пока он не ответил, время придержано за вами на час и другим недоступно.'};
+try{const m=localStorage.getItem('zdr_bmode');if(m==='auto'||m==='admin')document.querySelector('input[name=bmode][value="'+m+'"]').checked=true}catch(_){}
+document.querySelectorAll('input[name=bmode]').forEach(r=>r.addEventListener('change',()=>{$('bknote').textContent=BN[bmode()];try{localStorage.setItem('zdr_bmode',bmode())}catch(_){}}));
+function openBk(){const c=window.__cbook;if(!c||!c.date)return;$('bksum').textContent=c.label;$('bknote').textContent=BN[bmode()];$('bkerr').textContent='';$('bkform').hidden=false;$('bkdone').hidden=true;$('bkgo').disabled=false;$('bkgo').textContent='Забронировать';bk.classList.add('on');setTimeout(()=>$('bkname').focus({preventScroll:true}),60)}
+bk.addEventListener('click',e=>{if(e.target===bk||e.target.closest('[data-close]'))bk.classList.remove('on');if(e.target.id==='bkfb'){bk.classList.remove('on');toForm()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')bk.classList.remove('on')});
+$('bkgo').onclick=async()=>{
+ const name=$('bkname').value.trim(),phone=$('bkphone').value.trim(),c=window.__cbook;
+ if(!name){$('bkerr').textContent='Напишите, как к вам обращаться';$('bkname').focus();return}
+ if(phone.replace(/\D/g,'').length<10){$('bkerr').textContent='Проверьте номер телефона';$('bkphone').focus();return}
+ if(clashAt(c.date,c.zr,c.start,c.hours)){$('bkerr').textContent='Это время уже занято, выберите другое.';return}
+ $('bkerr').textContent='';$('bkgo').disabled=true;$('bkgo').textContent='Бронирую…';
+ let r=null;try{const res=await fetch(API+'/functions/v1/bron',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({action:'book',zone:c.zone,date:c.date,start:c.start,hours:c.hours,total:c.total,name,phone,comment:window.__ctext,mode:bmode()})});r=await res.json()}catch(_){}
+ $('bkgo').disabled=false;$('bkgo').textContent='Забронировать';
+ const when=c.label.split(' · ').slice(0,2).join(', ');
+ if(r&&r.ok){
+  $('bkform').hidden=true;$('bkdone').hidden=false;
+  if(r.status==='confirmed'){$('bkdh').textContent='Время ваше';$('bkdp').textContent=when+'. Бронь подтверждена, это время уже закрыто для других. '+(r.tg==='sent'?'Администратор получил уведомление и свяжется с вами.':'Администратор свяжется с вами.')}
+  else{$('bkdh').textContent='Заявка у администратора';$('bkdp').textContent=when+'. Время придержано за вами на час. Администратор подтвердит бронь и свяжется с вами.'}
+  touched=true;loadBusy(c.date,c.zr);
+ }else if(r&&r.reason==='busy'){$('bkerr').textContent='Это время только что заняли. Закройте окно и выберите другое, свободное подскажем.';loadBusy(c.date,c.zr)}
+ else if(r&&r.reason==='past'){$('bkerr').textContent='Это время уже прошло, выберите другое.'}
+ else if(r&&r.reason==='phone'){$('bkerr').textContent='Проверьте номер телефона';$('bkphone').focus()}
+ else if(r&&r.reason==='name'){$('bkerr').textContent='Напишите, как к вам обращаться';$('bkname').focus()}
+ else{$('bkerr').innerHTML='Не получилось отправить бронь. <button type="button" class="altb" id="bkfb">Отправить заявку сообщением</button>'}
+};
+
+/* form */
+$('form').onsubmit=async e=>{e.preventDefault();const f=e.target;const ph=f.phone.value.replace(/\D/g,'');
+ if(ph.length<10){f.phone.style.borderColor='#e2552a';f.phone.focus();return}f.phone.style.borderColor='';
+ const dd=f.date.value?new Date(f.date.value+'T12:00').toLocaleDateString('ru-RU',{day:'numeric',month:'long',weekday:'long'}):'—';
+ const text='Здравствуйте! Хочу забронировать баню.\nИмя: '+(f.name.value||'—')+'\nТелефон: '+f.phone.value+'\nДата: '+dd+', с '+(f.time.value||'—')+'\n'+(f.comment.value||'');
+ $('mtext').textContent=text;try{await navigator.clipboard.writeText(text)}catch(_){}
+ $('modal').classList.add('on')};
+</script>
+</body>
+</html>
