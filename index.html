@@ -546,7 +546,7 @@ footer{padding:50px 0 120px;border-top:1px solid var(--line);color:var(--mute);f
         <div class="cblock">
           <div class="ct">Пар и SPA</div>
           <div class="extras">
-            <label class="ex"><input type="checkbox" data-x="parInd"><span class="l">Индивидуальное парение<small>со своими вениками мастера</small></span><span class="p">4 000 ₽</span></label>
+            <label class="ex"><input type="checkbox" data-x="parInd"><span class="l">Индивидуальное парение<small>2 веника включено</small></span><span class="p">5 000 ₽</span></label>
             <label class="ex"><input type="checkbox" data-x="parGr"><span class="l">Групповое парение<small>1 000 ₽ с гостя, от 6 человек</small></span><span class="p" id="pgr">6 000 ₽</span></label>
             <label class="ex"><input type="checkbox" data-x="salt"><span class="l">Выкатывание солью<small>SPA-процедура</small></span><span class="p">2 500 ₽</span></label>
             <label class="ex"><input type="checkbox" data-x="soap"><span class="l">Мыльный массаж<small>с пеной на полоке</small></span><span class="p">5 000 ₽</span></label>
@@ -598,7 +598,7 @@ footer{padding:50px 0 120px;border-top:1px solid var(--line);color:var(--mute);f
     </div>
     <div class="pp" id="pp-spa">
       <div class="plist" style="grid-column:1/-1">
-        <div><span>Индивидуальное парение<small>пар-мастер со своими вениками</small></span><b>4 000 ₽</b></div>
+        <div><span>Индивидуальное парение<small>пар-мастер, 2 веника включено</small></span><b>5 000 ₽</b></div>
         <div><span>Групповое парение<small>от 6 человек, один пар-мастер на группу</small></span><b>1 000 ₽ / чел.</b></div>
         <div><span>Выкатывание солью<small>SPA-процедура с тёплым рассолом</small></span><b>2 500 ₽</b></div>
         <div><span>Мыльный массаж<small>облако пены на тёплом полке</small></span><b>5 000 ₽</b></div>
@@ -633,7 +633,7 @@ footer{padding:50px 0 120px;border-top:1px solid var(--line);color:var(--mute);f
       <h2 class="reveal">Парение, после которого <em>забываешь о спине</em></h2>
       <p class="lead reveal">Наши банщики и массажисты с профессиональными сертификатами проведут парение и SPA-процедуры на высочайшем уровне. Запишитесь заранее, особенно на выходные.</p>
       <div class="svc">
-        <div class="reveal"><span><b>Индивидуальное парение</b><small>со своими вениками мастера</small></span><span>4 000 ₽</span></div>
+        <div class="reveal"><span><b>Индивидуальное парение</b><small>2 веника включено</small></span><span>5 000 ₽</span></div>
         <div class="reveal"><span><b>Выкатывание солью</b><small>очищает и обновляет кожу</small></span><span>2 500 ₽</span></div>
         <div class="reveal"><span><b>Мыльный массаж</b><small>облако пены на тёплом полоке</small></span><span>5 000 ₽</span></div>
         
@@ -886,7 +886,7 @@ function calc(){
  if(chan==='hot'){add('Горячий чан'+(nightSt?' ночной':'')+(h>5?' + '+(h-5)+' ч × '+rub(hotExt):''),hotBase+Math.max(0,h-5)*hotExt)}
  if(chan==='cold') add('Холодный чан',4500);
  const guests=S.ad+S.kid+S.baby; const gr=Math.max(6,S.ad+S.kid); $('pgr').textContent=rub(gr*1000);
- const X={parInd:['Индивидуальное парение',4000],parGr:['Групповое парение, '+gr+' чел.',gr*1000],salt:['Выкатывание солью',2500],soap:['Мыльный массаж',5000],peel:['Пилинг',2500],hay:['Матрас с сеном',3000],grill:['Мангал, полный комплект',1000]};
+ const X={parInd:['Индивидуальное парение',5000],parGr:['Групповое парение, '+gr+' чел.',gr*1000],salt:['Выкатывание солью',2500],soap:['Мыльный массаж',5000],peel:['Пилинг',2500],hay:['Матрас с сеном',3000],grill:['Мангал, полный комплект',1000]};
  document.querySelectorAll('[data-x]').forEach(c=>{if(c.checked){const x=X[c.dataset.x];add(x[0],x[1])}});
  add('Веники: '+S.ven+' × 500 ₽',S.ven*500); add('Текстиль: '+S.tex+' × 300 ₽',S.tex*300); add('Арома-мочалки: '+S.moch+' × 400 ₽',S.moch*400);
  $('lines').innerHTML=L.map(l=>'<li><span>'+l[0]+'</span><b>'+rub(l[1])+'</b></li>').join('');
