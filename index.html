@@ -754,8 +754,11 @@ footer{padding:50px 0 120px;border-top:1px solid var(--line);color:var(--mute);f
     <p>Мы скопировали текст заявки. Отправьте его нам удобным способом, и мы подтвердим время.</p>
     <pre id="mtext"></pre>
     <div class="bt">
-      <a class="btn btn-fire" href="https://vk.me/banya_massaj_nn" target="_blank" rel="noopener">Отправить во ВКонтакте</a>
-      <a class="btn btn-ghost" href="https://max.ru/join/5yJJlQLZooWkbUMb2oufx5LzqJS1kcFGycEl9emN" target="_blank" rel="noopener">Отправить в MAX</a>
+      <div class="seg" role="radiogroup" aria-label="Куда отправить заявку">
+        <label><input type="radio" name="ch" value="max" checked><span>В MAX</span></label>
+        <label><input type="radio" name="ch" value="vk"><span>Во ВКонтакте</span></label>
+      </div>
+      <a class="btn btn-fire" id="sendch" href="https://max.ru/join/5yJJlQLZooWkbUMb2oufx5LzqJS1kcFGycEl9emN" target="_blank" rel="noopener">Отправить заявку</a>
       <a class="btn btn-ghost" href="tel:+79800254011">Позвонить</a>
     </div>
   </div>
@@ -968,6 +971,8 @@ $('form').onsubmit=async e=>{e.preventDefault();const f=e.target;const ph=f.phon
  const text='Здравствуйте! Хочу забронировать баню.\nИмя: '+(f.name.value||'—')+'\nТелефон: '+f.phone.value+'\nДата: '+dd+', с '+(f.time.value||'—')+'\n'+(f.comment.value||'');
  $('mtext').textContent=text;try{await navigator.clipboard.writeText(text)}catch(_){}
  $('modal').classList.add('on')};
+const CH={max:'https://max.ru/join/5yJJlQLZooWkbUMb2oufx5LzqJS1kcFGycEl9emN',vk:'https://vk.me/banya_massaj_nn'};
+document.querySelectorAll('input[name=ch]').forEach(r=>r.addEventListener('change',()=>{const a=$('sendch');if(a&&CH[r.value])a.href=CH[r.value]}));
 </script>
 </body>
 </html>
